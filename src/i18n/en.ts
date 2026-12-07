@@ -6,7 +6,7 @@ export const en: Texts = {
   nav: { features: 'Features', screens: 'Screens', install: 'Install', faq: 'FAQ', story: 'Story' },
   hero: {
     kicker: 'Family budget for Android',
-    h1: 'One wallet for two',
+    h1: 'One wallet for the whole family',
     lead: 'Log spending in seconds, in any currency, even offline. The budget is shared on every phone in the family.',
     download: 'Download for Android',
     mb: 'MB',
@@ -63,9 +63,9 @@ export const en: Texts = {
   },
   story: {
     h2: 'Story and plans',
-    lead: 'We built the app for ourselves — to keep a budget for two, in different currencies, while moving around. Now we’re sharing it.',
+    lead: 'We built the app for our own family — to keep a shared budget in different currencies, while moving around. Now we’re sharing it.',
     items: [
-      { when: '2026', title: 'The start', text: 'First versions: a shared budget for two, several currencies, works offline.', done: true },
+      { when: '2026', title: 'The start', text: 'First versions: a shared family budget, several currencies, works offline.', done: true },
       { when: 'Now', title: 'A stable version', text: 'Reports, goals, trips, month and year recaps. Installs from this site.', done: false },
       { when: 'Soon', title: 'Google Play', text: 'Installs and updates like any other app.', done: false },
     ],

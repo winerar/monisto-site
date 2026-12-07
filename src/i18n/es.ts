@@ -6,7 +6,7 @@ export const es: Texts = {
   nav: { features: 'Funciones', screens: 'Pantallas', install: 'Instalar', faq: 'Preguntas', story: 'Historia' },
   hero: {
     kicker: 'Presupuesto familiar para Android',
-    h1: 'Una billetera para dos',
+    h1: 'Una billetera para toda la familia',
     lead: 'Anota tus gastos en segundos, en cualquier moneda y sin internet. El presupuesto se comparte en todos los teléfonos de la familia.',
     download: 'Descargar para Android',
     mb: 'MB',
@@ -63,9 +63,9 @@ export const es: Texts = {
   },
   story: {
     h2: 'Historia y planes',
-    lead: 'Hicimos la app para nosotros: llevar un presupuesto entre dos, en varias monedas, de mudanza en mudanza. Ahora la compartimos.',
+    lead: 'Hicimos la app para nuestra familia: llevar un presupuesto compartido en varias monedas, de mudanza en mudanza. Ahora la compartimos.',
     items: [
-      { when: '2026', title: 'El comienzo', text: 'Primeras versiones: presupuesto compartido para dos, varias monedas, funciona sin internet.', done: true },
+      { when: '2026', title: 'El comienzo', text: 'Primeras versiones: un presupuesto familiar compartido, varias monedas, funciona sin internet.', done: true },
       { when: 'Ahora', title: 'Una versión estable', text: 'Informes, metas, viajes, resúmenes del mes y del año. Se instala desde este sitio.', done: false },
       { when: 'Pronto', title: 'Google Play', text: 'Se instala y se actualiza como cualquier app.', done: false },
     ],

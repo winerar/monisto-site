@@ -29,4 +29,9 @@ describe('texts', () => {
     const all = JSON.stringify([TEXTS, LEGAL, INSTALL])
     expect(all).not.toMatch(/Co-Shell|iPhone/)
   })
+
+  it('the app is for any family, not only for two (owner 2026-12-07)', () => {
+    const all = JSON.stringify([TEXTS, LEGAL, INSTALL])
+    expect(all).not.toMatch(/двоих|вдво[её]м|для двух|for two|para dos|entre dos/i)
+  })
 })
