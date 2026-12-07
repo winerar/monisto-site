@@ -17,6 +17,11 @@
 - Страницы — `src/routes.ts`: `/` (выбор языка), `/<lang>/`, `/privacy/<lang>/`, `/delete/<lang>/` — те же пути, что у старого лендинга.
 - Экраны, иконки, шрифты — из приложения: в `co-shell` `scripts/site_screens.sh ../monisto-site` (экраны 480×1041 с суммами
   в USD, RUB, USDT, AMD → `public/screens/`; иконки по `src/icons/names.json` → `src/icons/app-icons.ts`; шрифты → `public/fonts/`).
+- SEO — `src/seo/`: canonical, hreflang (+ x-default → `/`), Open Graph, Twitter, JSON-LD (MobileApplication, FAQPage) в `<head>`
+  (`src/head.ts`); при сборке — `robots.txt`, `sitemap.xml`, `site.webmanifest`, `llms.txt`, QR-коды `qr/<lang>.svg`.
+  Поисковикам сайт закрыт (`noindex`); открыть — `INDEXED = true` в `src/site.ts` (главные — в поиск, политика — нет).
+- Лёгкость: в браузере Preact вместо React (тот же код, алиас в `vite.config.ts`, только сборка); политика, удаление и `/` — без JS;
+  `scripts/assets.mjs` делает из файлов приложения `favicon.ico`, PNG-иконки и шрифты WOFF2 (только нужные буквы, тест следит).
 - Версия и ссылка на APK — из релиза при сборке (`scripts/fetch-release.mjs`, переменная `RELEASES_REPO`;
   по умолчанию `winerar/co-shell-releases`).
 
