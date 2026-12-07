@@ -12,7 +12,7 @@ export function Story({ t }: { t: Texts }) {
             <Reveal delay={i * 90} className="relative border-t-2 border-line pt-6">
               <span className={`absolute -top-[9px] left-0 h-4 w-4 rounded-full border-2 border-lime ${m.done ? 'bg-lime shadow-[0_0_16px_rgb(184_255_46/0.7)]' : 'bg-page'}`} />
               <p className="font-mono text-sm text-lime">{m.when}</p>
-              <h3 className="mt-1 text-xl font-bold">{m.title}</h3>
+              <h3 className="mt-1 text-xl font-semibold">{m.title}</h3>
               <p className="mt-2 text-muted">{m.text}</p>
             </Reveal>
           </li>

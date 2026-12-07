@@ -32,6 +32,8 @@ export const ru: Texts = {
     h2: 'Как это выглядит',
     light: 'Светлая',
     dark: 'Тёмная',
+    prev: 'Назад',
+    next: 'Дальше',
     items: [
       { screen: 'home', caption: 'Обзор' },
       { screen: 'entry', caption: 'Новая запись' },

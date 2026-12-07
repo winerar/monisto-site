@@ -9,7 +9,7 @@ export function Header({ t, lang }: { t: Texts; lang: Lang }) {
   return (
     <header className="sticky top-0 z-20 border-b border-line/70 bg-page/75 backdrop-blur-lg">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5">
-        <a href={`/${lang}/`} className="group flex items-center gap-2 text-lg font-bold"><Logo />Monisto</a>
+        <a href={`/${lang}/`} className="group flex items-center gap-2 text-lg font-semibold"><Logo />Monisto</a>
         <nav className="hidden flex-1 gap-6 text-sm text-muted md:flex">
           {links.map(([id, label]) => <a key={id} href={`#${id}`} className="link">{label}</a>)}
         </nav>

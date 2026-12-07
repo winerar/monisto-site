@@ -32,6 +32,8 @@ export const es: Texts = {
     h2: 'Cómo se ve',
     light: 'Claro',
     dark: 'Oscuro',
+    prev: 'Anterior',
+    next: 'Siguiente',
     items: [
       { screen: 'home', caption: 'Resumen' },
       { screen: 'entry', caption: 'Nuevo movimiento' },

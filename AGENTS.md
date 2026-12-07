@@ -10,7 +10,9 @@
 10. Каждый интерактивный элемент анимирован, и только пружинами приложения (`Motion.kt` → `npm run springs` → `src/springs.css`):
     нажатие — spatial-fast до глубины Tactile (0.90 / 0.93 / 0.97), отпускание — bouncy, движение — spatial, цвет и прозрачность — effects.
     Других длительностей и кривых нет (тест `springs.test.mjs`); `prefers-reduced-motion` выключает всё.
-5. Экраны — только из приложения (`co-shell/scripts/site_screens.sh`), суммы в USD, RUB, USDT, AMD.
+5. Экраны, иконки и шрифты — только из приложения: `co-shell/scripts/site_screens.sh ../monisto-site` (экраны — все 480×1041,
+   суммы в USD, RUB, USDT, AMD; иконки — векторы приложения по списку `src/icons/names.json` → `app-icons.ts`; шрифты Onest и JetBrains Mono).
+   Новая иконка: имя в `names.json` → `python3 scripts/site_assets.py` в co-shell. Других наборов иконок нет; заголовки — SemiBold, как в приложении.
 6. Политика и удаление данных должны совпадать с тем, что делает приложение; правишь — правь и в `co-shell`.
 7. Пути страниц не менять: приложение ссылается на `/privacy/<lang>/` и `/delete/<lang>/`.
 8. Не для поисковиков: `noindex, nofollow` на каждой странице (`src/site.ts`), пока владелец не решит иначе.

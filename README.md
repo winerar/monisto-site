@@ -15,8 +15,8 @@
 - Тексты — `src/i18n/{ru,en,es}.ts` (одна форма, тест следит); установка и политика — `install.json`, `legal.json`
   (перенесены из `co-shell/scripts/landing_texts.py` и `privacy_pages.py`).
 - Страницы — `src/routes.ts`: `/` (выбор языка), `/<lang>/`, `/privacy/<lang>/`, `/delete/<lang>/` — те же пути, что у старого лендинга.
-- Экраны — `public/screens/<экран>-{light,dark}.webp`. Пересобрать из приложения: в `co-shell` —
-  `scripts/site_screens.sh ../monisto-site` (суммы в USD, RUB, USDT, AMD).
+- Экраны, иконки, шрифты — из приложения: в `co-shell` `scripts/site_screens.sh ../monisto-site` (экраны 480×1041 с суммами
+  в USD, RUB, USDT, AMD → `public/screens/`; иконки по `src/icons/names.json` → `src/icons/app-icons.ts`; шрифты → `public/fonts/`).
 - Версия и ссылка на APK — из релиза при сборке (`scripts/fetch-release.mjs`, переменная `RELEASES_REPO`;
   по умолчанию `winerar/co-shell-releases`).
 

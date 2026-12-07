@@ -9,7 +9,7 @@ export function Hero({ t, url }: { t: Texts; url: string }) {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-12 pb-16 sm:pt-20 md:grid-cols-[1.2fr_1fr]">
         <div>
           <p className="rise font-mono text-sm uppercase tracking-wider text-lime">{t.hero.kicker}</p>
-          <h1 className="rise rise-2 mt-3 text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">{t.hero.h1}</h1>
+          <h1 className="rise rise-2 mt-3 text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">{t.hero.h1}</h1>
           <p className="rise rise-3 mt-5 max-w-xl text-xl text-muted">{t.hero.lead}</p>
           <div className="rise rise-4 mt-8"><Download t={t} /></div>
           <Qr t={t} url={url} />

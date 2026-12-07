@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import type { Texts } from '../../i18n/types'
 import { Section } from '../../ui/Section'
+import { Carousel } from './Carousel'
 
 type Theme = 'light' | 'dark'
 
-/** Screens in a horizontal strip; the switch (a sliding pill) cross-fades every screen between the dark and light theme. */
+/** Screens in a carousel; the switch (a sliding pill) cross-fades every screen between the dark and light theme. */
 export function Gallery({ t }: { t: Texts }) {
   const [theme, setTheme] = useState<Theme>('dark')
   const options: [Theme, string][] = [['dark', t.gallery.dark], ['light', t.gallery.light]]
@@ -19,19 +20,17 @@ export function Gallery({ t }: { t: Texts }) {
           </button>
         ))}
       </div>
-      <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pt-2 pb-8">
-        {t.gallery.items.map((s) => (
-          <li key={s.screen} className="w-52 shrink-0 snap-start sm:w-60">
-            <div className="phone relative rounded-[2.2rem] border-[6px] border-raised bg-raised">
-              {(['dark', 'light'] as Theme[]).map((th) => (
-                <img key={th} src={`/screens/${s.screen}-${th}.webp`} alt={th === theme ? s.caption : ''} loading="lazy"
-                  className={`fade block w-full rounded-[1.8rem] ${th === 'light' ? 'absolute inset-0' : ''} ${th === theme ? 'opacity-100' : 'opacity-0'}`} />
-              ))}
-            </div>
-            <p className="mt-3 text-center text-sm font-medium text-muted">{s.caption}</p>
-          </li>
-        ))}
-      </ul>
+      <Carousel label={t.gallery.h2} prev={t.gallery.prev} next={t.gallery.next} items={t.gallery.items.map((s) => (
+        <>
+          <div className="phone relative aspect-[480/1041] overflow-hidden rounded-[2.2rem] border-[6px] border-raised bg-raised">
+            {(['dark', 'light'] as Theme[]).map((th) => (
+              <img key={th} src={`/screens/${s.screen}-${th}.webp`} alt={th === theme ? s.caption : ''} loading="lazy" draggable={false}
+                className={`fade absolute inset-0 h-full w-full rounded-[1.8rem] object-cover object-top ${th === theme ? 'opacity-100' : 'opacity-0'}`} />
+            ))}
+          </div>
+          <p className="mt-3 text-center text-sm font-medium text-muted">{s.caption}</p>
+        </>
+      ))} />
     </Section>
   )
 }

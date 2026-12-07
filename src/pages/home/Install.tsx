@@ -1,4 +1,4 @@
-import { ChevronDown, KeyRound, RefreshCw } from 'lucide-react'
+import { Icon } from '../../icons/Icon'
 import { fill, INSTALL } from '../../i18n'
 import type { Lang, Texts } from '../../i18n/types'
 import { noteItems, RELEASE } from '../../release/release'
@@ -13,7 +13,7 @@ export function Install({ t, lang }: { t: Texts; lang: Lang }) {
       <ol className="grid gap-6 md:grid-cols-2">
         {INSTALL[lang].map((step, i) => (
           <li key={i} className="card-hover flex gap-4 rounded-3xl border border-line bg-page p-5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lime font-mono font-bold text-on-lime">{i + 1}</span>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lime font-mono font-semibold text-on-lime">{i + 1}</span>
             <div>
               <p className="font-semibold">{step.title}</p>
               {step.hint && <p className="mt-1 text-sm text-muted">{step.hint}</p>}
@@ -32,13 +32,13 @@ export function Install({ t, lang }: { t: Texts; lang: Lang }) {
         ))}
       </ol>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <Note icon={<KeyRound className="h-5 w-5" />} title={t.install.inviteTitle} text={t.install.inviteText} />
-        <Note icon={<RefreshCw className="h-5 w-5" />} title={t.install.updateTitle} text={t.install.updateText} />
+        <Note icon={<Icon name="person_add" />} title={t.install.inviteTitle} text={t.install.inviteText} />
+        <Note icon={<Icon name="refresh" />} title={t.install.updateTitle} text={t.install.updateText} />
       </div>
       <div className="mt-10"><Download t={t} /></div>
       {lang === 'ru' && notes.length > 0 && (
         <details className="group mt-8 rounded-3xl border border-line bg-page p-5">
-          <summary className="flex items-center justify-between font-semibold">{fill(t.install.news, { version: RELEASE.versionName })}<ChevronDown className="turn h-5 w-5 group-open:rotate-180" aria-hidden="true" /></summary>
+          <summary className="flex items-center justify-between font-semibold">{fill(t.install.news, { version: RELEASE.versionName })}<span className="turn inline-flex group-open:rotate-180"><Icon name="keyboard_arrow_down" /></span></summary>
           <ul className="reveal-body mt-3 list-disc space-y-2 pl-5 text-sm text-muted">
             {notes.map((n, i) => <li key={i}>{n}</li>)}
           </ul>

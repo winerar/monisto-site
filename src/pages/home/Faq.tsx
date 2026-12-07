@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-react'
+import { Icon } from '../../icons/Icon'
 import type { Texts } from '../../i18n/types'
 import { Reveal } from '../../ui/Reveal'
 import { Section } from '../../ui/Section'
@@ -13,7 +13,7 @@ export function Faq({ t }: { t: Texts }) {
             <summary className="flex items-center justify-between gap-4 text-lg font-semibold">
               {qa.q}
               <span className="turn flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-raised text-lime group-open:rotate-45 group-open:bg-lime group-open:text-on-lime">
-                <Plus className="h-5 w-5" aria-hidden="true" />
+                <Icon name="add" className="h-6 w-6" />
               </span>
             </summary>
             <p className="reveal-body mt-3 max-w-3xl text-muted">{qa.a}</p>

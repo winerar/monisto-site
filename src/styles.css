@@ -14,9 +14,13 @@
   --color-on-lime: #0e1f00;
   --color-violet: #c27bff;
   --color-sun: #ffe14d;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-sans: "Onest", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
+
+/* The app's fonts (co-shell core/designsystem/res/font, OFL — public/fonts/*-OFL.txt): Onest for text, JetBrains Mono for numbers. */
+@font-face { font-family: "Onest"; src: url("/fonts/onest.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains_mono.ttf") format("truetype"); font-weight: 100 800; font-display: swap; }
 
 :root { color-scheme: dark; interpolate-size: allow-keywords; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
@@ -71,6 +75,8 @@ body { @apply bg-page text-fg antialiased; }
 
 /* Sliding pill of a two-way switch (spatial-fast, like the app's tab pill). */
 .pill { transition: transform var(--spatial-fast-d) var(--spatial-fast-e), translate var(--spatial-fast-d) var(--spatial-fast-e), rotate var(--spatial-fast-d) var(--spatial-fast-e), scale var(--spatial-fast-d) var(--spatial-fast-e); }
+.slide { transition: transform var(--spatial-d) var(--spatial-e); }
+.dot { transition: width var(--spatial-fast-d) var(--spatial-fast-e), background-color var(--effects-d) var(--effects-e); }
 .fade { transition: opacity var(--effects-d) var(--effects-e); }
 
 /* Accordions: height on spatial (Chromium), the text appears on effects, the «+» turns on spatial. */
