@@ -1,0 +1,27 @@
+/** Every language has the same shape (checked by TypeScript and i18n.test.ts). Tone: short, friendly, no tech words. */
+export type Lang = 'ru' | 'en' | 'es'
+export const LANGS: { code: Lang; label: string }[] = [
+  { code: 'ru', label: 'Русский' },
+  { code: 'en', label: 'English' },
+  { code: 'es', label: 'Español' },
+]
+
+export type Feature = { icon: FeatureIcon; title: string; text: string; screen: string; alt: string }
+export type FeatureIcon = 'family' | 'currency' | 'quick' | 'offline' | 'reports' | 'goals' | 'trips'
+export type Shot = { screen: string; caption: string }
+export type Qa = { q: string; a: string }
+export type Milestone = { when: string; title: string; text: string; done: boolean }
+
+export type Texts = {
+  title: string
+  description: string
+  nav: { features: string; screens: string; install: string; faq: string; story: string }
+  hero: { kicker: string; h1: string; lead: string; download: string; mb: string; meta: string; sha: string; alt: string }
+  qr: { title: string; text: string }
+  features: { h2: string; lead: string; items: Feature[] }
+  gallery: { h2: string; light: string; dark: string; items: Shot[] }
+  install: { h2: string; inviteTitle: string; inviteText: string; updateTitle: string; updateText: string; news: string }
+  faq: { h2: string; items: Qa[] }
+  story: { h2: string; lead: string; items: Milestone[] }
+  footer: { note: string; privacy: string; delete: string; contact: string }
+}

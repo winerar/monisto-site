@@ -1,0 +1,32 @@
+import { existsSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { INSTALL, LEGAL, TEXTS } from '.'
+import { LANGS } from './types'
+
+/** Shape of a value: keys and array lengths, not the words. */
+const shape = (v: unknown): unknown =>
+  Array.isArray(v) ? v.map(shape) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v
+
+describe('texts', () => {
+  it('every language has the same keys and list lengths as Russian', () => {
+    for (const { code } of LANGS) {
+      expect(shape(TEXTS[code])).toEqual(shape(TEXTS.ru))
+      expect(shape(LEGAL[code])).toEqual(shape(LEGAL.ru))
+      expect(INSTALL[code].length).toBe(INSTALL.ru.length)
+    }
+  })
+
+  it('every screen named in the texts exists in light and dark', () => {
+    for (const { code } of LANGS) {
+      const screens = [...TEXTS[code].features.items, ...TEXTS[code].gallery.items].map((x) => x.screen)
+      for (const s of screens) for (const theme of ['light', 'dark']) {
+        expect(existsSync(`public/screens/${s}-${theme}.webp`), `${s}-${theme}`).toBe(true)
+      }
+    }
+  })
+
+  it('the site is about Monisto only: no old name, no iPhone (owner 2026-12-07)', () => {
+    const all = JSON.stringify([TEXTS, LEGAL, INSTALL])
+    expect(all).not.toMatch(/Co-Shell|iPhone/)
+  })
+})

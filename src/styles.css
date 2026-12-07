@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Colours of the app (lime accent, lavender cards) — see the app screenshots in public/screens. */
+@theme {
+  --color-lime: #c6f432;
+  --color-lime-soft: #e9fbb0;
+  --color-ink: #1b2410;
+  --color-muted: #5b6150;
+  --color-card: #f1eefc;
+  --color-card-line: #dcd6f5;
+  --color-paper: #fbfcf7;
+  --color-night: #0e110b;
+  --color-night-card: #1b1f17;
+  --color-night-line: #2d3327;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body { @apply bg-paper text-ink antialiased dark:bg-night dark:text-neutral-100; }
+.hero-glow { background: radial-gradient(60% 60% at 70% 20%, #e3fb8f 0%, transparent 70%), radial-gradient(50% 50% at 10% 80%, #e4defd 0%, transparent 70%); }
+@media (prefers-color-scheme: dark) {
+  .hero-glow { background: radial-gradient(60% 60% at 70% 20%, #2f3f0d 0%, transparent 70%), radial-gradient(50% 50% at 10% 80%, #221d3a 0%, transparent 70%); }
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }

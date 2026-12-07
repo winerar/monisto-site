@@ -1,0 +1,275 @@
+{
+ "ru": {
+  "privacy_title": "Политика конфиденциальности — Monisto",
+  "delete_title": "Удаление данных — Monisto",
+  "back": "На главную",
+  "privacy_link": "Конфиденциальность",
+  "delete_link": "Удалить данные",
+  "privacy": [
+   {
+    "kind": "h2",
+    "value": "Что хранится"
+   },
+   {
+    "kind": "p",
+    "value": "Операции, счета, категории и бюджеты хранятся на вашем телефоне. Приложение работает без интернета и не требует учётной записи."
+   },
+   {
+    "kind": "h2",
+    "value": "Облако семьи (необязательно)"
+   },
+   {
+    "kind": "p",
+    "value": "Если вы включили «Семью», общие данные синхронизируются через Google Firestore: только участникам вашей семьи. Для входа используется ваша учётная запись Google; мы храним её идентификатор и имя участника."
+   },
+   {
+    "kind": "h2",
+    "value": "Что ещё уходит в интернет"
+   },
+   {
+    "kind": "ul",
+    "value": [
+     "Курсы валют: приложение скачивает общедоступные курсы; ваши операции и суммы туда не передаются.",
+     "Отзыв: то, что вы написали сами, файлы, которые вы приложили (например, образец чека), версия приложения, модель телефона, случайный номер установки и статус синхронизации. Операции и суммы не прикладываются.",
+     "Код приглашения (закрытое тестирование): код и случайный номер установки сохраняются в нашей базе, чтобы считать телефоны на один код; приложение иногда проверяет, действует ли код.",
+     "Обновления: приложение проверяет, вышла ли новая версия, и скачивает её с GitHub."
+    ]
+   },
+   {
+    "kind": "h2",
+    "value": "Что мы не делаем"
+   },
+   {
+    "kind": "p",
+    "value": "Не показываем рекламу, не продаём и не передаём данные третьим лицам, не собираем аналитику о ваших тратах."
+   },
+   {
+    "kind": "h2",
+    "value": "Безопасность"
+   },
+   {
+    "kind": "p",
+    "value": "Обмен данными идёт только по HTTPS. Доступ к приложению можно закрыть PIN-кодом или отпечатком, суммы можно скрыть. Доступ к облачным данным семьи имеют только её участники."
+   },
+   {
+    "kind": "h2",
+    "value": "Ваши права"
+   },
+   {
+    "kind": "p",
+    "value": "Вы можете в любой момент удалить свои данные: как — на странице «Удалить данные»."
+   }
+  ],
+  "delete": [
+   {
+    "kind": "h2",
+    "value": "Данные на телефоне"
+   },
+   {
+    "kind": "p",
+    "value": "Удалите приложение — данные на телефоне исчезнут. Или нажмите «Стереть все данные» в разделе «Ещё → Резервная копия»."
+   },
+   {
+    "kind": "h2",
+    "value": "Облако семьи"
+   },
+   {
+    "kind": "ul",
+    "value": [
+     "«Ещё → Семья → Выйти из семьи»: вы перестанете видеть общие данные, на телефоне они останутся.",
+     "«Ещё → Семья → Удалить семью» (для владельца семьи): общие данные удалятся из облака у всех участников."
+    ]
+   },
+   {
+    "kind": "h2",
+    "value": "Не получается удалить"
+   },
+   {
+    "kind": "p",
+    "value": "Напишите нам из приложения: «Ещё → Отзыв». Укажите, какие данные удалить; ответим и удалим в разумный срок."
+   }
+  ]
+ },
+ "en": {
+  "privacy_title": "Privacy policy — Monisto",
+  "delete_title": "Delete your data — Monisto",
+  "back": "Home",
+  "privacy_link": "Privacy",
+  "delete_link": "Delete data",
+  "privacy": [
+   {
+    "kind": "h2",
+    "value": "What is stored"
+   },
+   {
+    "kind": "p",
+    "value": "Transactions, accounts, categories and budgets are stored on your phone. The app works offline and needs no account."
+   },
+   {
+    "kind": "h2",
+    "value": "Family cloud (optional)"
+   },
+   {
+    "kind": "p",
+    "value": "If you turn on “Family”, shared data syncs through Google Firestore, only for the members of your family. Sign-in uses your Google account; we store its identifier and your member name."
+   },
+   {
+    "kind": "h2",
+    "value": "What else goes online"
+   },
+   {
+    "kind": "ul",
+    "value": [
+     "Exchange rates: the app downloads public rates; your transactions and amounts are not sent.",
+     "Feedback: what you wrote, files you attached yourself (for example, a receipt sample), the app version, the phone model, a random installation number and the sync status. Transactions and amounts are not attached.",
+     "Invitation code (closed test): the code and a random installation number are stored in our database to count phones per code; the app checks now and then whether the code is still valid.",
+     "Updates: the app checks whether a new version is out and downloads it from GitHub."
+    ]
+   },
+   {
+    "kind": "h2",
+    "value": "What we do not do"
+   },
+   {
+    "kind": "p",
+    "value": "We show no ads, do not sell or share your data with third parties, and collect no analytics about your spending."
+   },
+   {
+    "kind": "h2",
+    "value": "Security"
+   },
+   {
+    "kind": "p",
+    "value": "Data travels over HTTPS only. You can lock the app with a PIN or fingerprint and hide amounts. Only family members can reach the family cloud data."
+   },
+   {
+    "kind": "h2",
+    "value": "Your rights"
+   },
+   {
+    "kind": "p",
+    "value": "You can delete your data at any time: see the “Delete data” page."
+   }
+  ],
+  "delete": [
+   {
+    "kind": "h2",
+    "value": "Data on your phone"
+   },
+   {
+    "kind": "p",
+    "value": "Uninstall the app and the data on the phone is gone. Or tap “Erase all data” in “More → Backup”."
+   },
+   {
+    "kind": "h2",
+    "value": "Family cloud"
+   },
+   {
+    "kind": "ul",
+    "value": [
+     "“More → Family → Leave family”: you stop seeing shared data; it stays on your phone.",
+     "“More → Family → Delete family” (family owner): shared data is removed from the cloud for every member."
+    ]
+   },
+   {
+    "kind": "h2",
+    "value": "Cannot delete?"
+   },
+   {
+    "kind": "p",
+    "value": "Write to us from the app: “More → Feedback”. Say which data to delete; we will reply and delete it within a reasonable time."
+   }
+  ]
+ },
+ "es": {
+  "privacy_title": "Política de privacidad — Monisto",
+  "delete_title": "Eliminar tus datos — Monisto",
+  "back": "Inicio",
+  "privacy_link": "Privacidad",
+  "delete_link": "Eliminar datos",
+  "privacy": [
+   {
+    "kind": "h2",
+    "value": "Qué se guarda"
+   },
+   {
+    "kind": "p",
+    "value": "Los movimientos, cuentas, categorías y presupuestos se guardan en tu teléfono. La app funciona sin conexión y no pide una cuenta."
+   },
+   {
+    "kind": "h2",
+    "value": "Nube de la familia (opcional)"
+   },
+   {
+    "kind": "p",
+    "value": "Si activas «Familia», los datos compartidos se sincronizan con Google Firestore, solo para los miembros de tu familia. El acceso usa tu cuenta de Google; guardamos su identificador y tu nombre de miembro."
+   },
+   {
+    "kind": "h2",
+    "value": "Qué más sale a internet"
+   },
+   {
+    "kind": "ul",
+    "value": [
+     "Tipos de cambio: la app descarga tipos públicos; tus movimientos e importes no se envían.",
+     "Comentarios: lo que escribes, los archivos que adjuntas tú (por ejemplo, un ticket de muestra), la versión de la app, el modelo del teléfono, un número de instalación aleatorio y el estado de la sincronización. No se adjuntan movimientos ni importes.",
+     "Código de invitación (prueba cerrada): el código y un número de instalación aleatorio se guardan en nuestra base de datos para contar los teléfonos por código; la app comprueba de vez en cuando si el código sigue valiendo.",
+     "Actualizaciones: la app comprueba si hay una versión nueva y la descarga de GitHub."
+    ]
+   },
+   {
+    "kind": "h2",
+    "value": "Lo que no hacemos"
+   },
+   {
+    "kind": "p",
+    "value": "No mostramos anuncios, no vendemos ni compartimos tus datos con terceros y no recopilamos analíticas de tus gastos."
+   },
+   {
+    "kind": "h2",
+    "value": "Seguridad"
+   },
+   {
+    "kind": "p",
+    "value": "Los datos viajan solo por HTTPS. Puedes bloquear la app con PIN o huella y ocultar los importes. Solo los miembros de la familia acceden a los datos de la nube."
+   },
+   {
+    "kind": "h2",
+    "value": "Tus derechos"
+   },
+   {
+    "kind": "p",
+    "value": "Puedes eliminar tus datos en cualquier momento: mira la página «Eliminar datos»."
+   }
+  ],
+  "delete": [
+   {
+    "kind": "h2",
+    "value": "Datos en el teléfono"
+   },
+   {
+    "kind": "p",
+    "value": "Desinstala la app y los datos del teléfono desaparecen. O toca «Borrar todos los datos» en «Más → Copia de seguridad»."
+   },
+   {
+    "kind": "h2",
+    "value": "Nube de la familia"
+   },
+   {
+    "kind": "ul",
+    "value": [
+     "«Más → Familia → Salir de la familia»: dejas de ver los datos compartidos; siguen en tu teléfono.",
+     "«Más → Familia → Eliminar la familia» (quien la creó): los datos compartidos se borran de la nube para todos."
+    ]
+   },
+   {
+    "kind": "h2",
+    "value": "¿No puedes eliminarlos?"
+   },
+   {
+    "kind": "p",
+    "value": "Escríbenos desde la app: «Más → Opinión». Indica qué datos borrar; responderemos y los eliminaremos en un plazo razonable."
+   }
+  ]
+ }
+}

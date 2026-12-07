@@ -1,0 +1,119 @@
+{
+ "ru": {
+  "install": [
+   {
+    "title": "Нажмите «Скачать».",
+    "hint": "Браузер может предупредить про файл APK — так он делает со всеми приложениями не из Google Play.",
+    "dialog": {
+     "title": "Скачать файл?",
+     "text": "Файлы этого типа могут навредить устройству.",
+     "cancel": "Отмена",
+     "action": "Всё равно скачать"
+    }
+   },
+   {
+    "title": "Откройте файл и разрешите установку.",
+    "hint": "Он в уведомлении о загрузке или в «Загрузках». Разрешить нужно один раз.",
+    "dialog": {
+     "title": "Неизвестные приложения",
+     "text": "Установка из этого источника запрещена.",
+     "cancel": "Отмена",
+     "action": "Настройки → Разрешить"
+    }
+   },
+   {
+    "title": "Если телефон предупредит о проверке — установите всё равно.",
+    "hint": "Так Android встречает приложения не из Google Play. Данные остаются на телефоне.",
+    "dialog": {
+     "title": "Play Protect",
+     "text": "Это приложение не проверялось.",
+     "cancel": "ОК",
+     "action": "Подробнее → Всё равно установить"
+    }
+   },
+   {
+    "title": "Откройте приложение и введите код приглашения.",
+    "hint": "",
+    "dialog": null
+   }
+  ]
+ },
+ "en": {
+  "install": [
+   {
+    "title": "Tap “Download”.",
+    "hint": "Your browser may warn about the APK file — it does so for every app not from Google Play.",
+    "dialog": {
+     "title": "Download file?",
+     "text": "This type of file can harm your device.",
+     "cancel": "Cancel",
+     "action": "Download anyway"
+    }
+   },
+   {
+    "title": "Open the file and allow installing.",
+    "hint": "It’s in the download notification or in “Downloads”. You allow it once.",
+    "dialog": {
+     "title": "Unknown apps",
+     "text": "Installing from this source isn’t allowed.",
+     "cancel": "Cancel",
+     "action": "Settings → Allow"
+    }
+   },
+   {
+    "title": "If the phone warns about a check, install anyway.",
+    "hint": "Android does this for apps from outside Google Play. Your data stays on the phone.",
+    "dialog": {
+     "title": "Play Protect",
+     "text": "This app hasn’t been checked.",
+     "cancel": "OK",
+     "action": "More details → Install anyway"
+    }
+   },
+   {
+    "title": "Open the app and enter your invitation code.",
+    "hint": "",
+    "dialog": null
+   }
+  ]
+ },
+ "es": {
+  "install": [
+   {
+    "title": "Toca «Descargar».",
+    "hint": "El navegador puede avisar del archivo APK: lo hace con todas las apps que no son de Google Play.",
+    "dialog": {
+     "title": "¿Descargar archivo?",
+     "text": "Este tipo de archivo puede dañar tu dispositivo.",
+     "cancel": "Cancelar",
+     "action": "Descargar de todos modos"
+    }
+   },
+   {
+    "title": "Abre el archivo y permite la instalación.",
+    "hint": "Está en la notificación de descarga o en «Descargas». Se permite una sola vez.",
+    "dialog": {
+     "title": "Apps desconocidas",
+     "text": "No se permite instalar desde esta fuente.",
+     "cancel": "Cancelar",
+     "action": "Ajustes → Permitir"
+    }
+   },
+   {
+    "title": "Si el teléfono avisa de una revisión, instala de todos modos.",
+    "hint": "Android lo hace con las apps que no son de Google Play. Tus datos se quedan en el teléfono.",
+    "dialog": {
+     "title": "Play Protect",
+     "text": "Esta app no se ha revisado.",
+     "cancel": "Aceptar",
+     "action": "Más detalles → Instalar de todos modos"
+    }
+   },
+   {
+    "title": "Abre la app e introduce tu código de invitación.",
+    "hint": "",
+    "dialog": null
+   }
+  ]
+ }
+}
