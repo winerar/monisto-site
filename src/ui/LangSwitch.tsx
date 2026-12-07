@@ -6,11 +6,9 @@ export function LangSwitch({ lang, base = '/' }: { lang: Lang; base?: string }) 
     <nav aria-label="Language" className="flex gap-1 text-sm">
       {LANGS.map(({ code }) =>
         code === lang ? (
-          <span key={code} className="rounded-full bg-lime px-2.5 py-1 font-semibold text-ink">{code.toUpperCase()}</span>
+          <span key={code} className="rounded-full bg-lime px-2.5 py-1 font-semibold text-on-lime">{code.toUpperCase()}</span>
         ) : (
-          <a key={code} href={`${base}${code}/`} hrefLang={code} className="rounded-full px-2.5 py-1 text-muted hover:bg-card dark:text-neutral-400 dark:hover:bg-night-card">
-            {code.toUpperCase()}
-          </a>
+          <a key={code} href={`${base}${code}/`} hrefLang={code} className="chip rounded-full px-2.5 py-1 text-muted">{code.toUpperCase()}</a>
         ),
       )}
     </nav>

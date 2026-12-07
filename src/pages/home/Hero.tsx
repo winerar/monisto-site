@@ -8,13 +8,13 @@ export function Hero({ t, url }: { t: Texts; url: string }) {
     <div className="hero-glow">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-12 pb-16 sm:pt-20 md:grid-cols-[1.2fr_1fr]">
         <div>
-          <p className="font-mono text-sm uppercase tracking-wider text-muted dark:text-neutral-400">{t.hero.kicker}</p>
-          <h1 className="mt-3 text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">{t.hero.h1}</h1>
-          <p className="mt-5 max-w-xl text-xl text-muted dark:text-neutral-300">{t.hero.lead}</p>
-          <div className="mt-8"><Download t={t} /></div>
+          <p className="rise font-mono text-sm uppercase tracking-wider text-lime">{t.hero.kicker}</p>
+          <h1 className="rise rise-2 mt-3 text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">{t.hero.h1}</h1>
+          <p className="rise rise-3 mt-5 max-w-xl text-xl text-muted">{t.hero.lead}</p>
+          <div className="rise rise-4 mt-8"><Download t={t} /></div>
           <Qr t={t} url={url} />
         </div>
-        <Phone screen="home" alt={t.hero.alt} eager className="mx-auto w-64 rotate-2 sm:w-72" />
+        <div className="rise rise-3"><Phone screen="home" alt={t.hero.alt} eager className="mx-auto w-64 rotate-2 sm:w-72" /></div>
       </div>
     </div>
   )

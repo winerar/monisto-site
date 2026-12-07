@@ -1,28 +1,97 @@
 @import "tailwindcss";
+@import "./springs.css";
 
-/* Colours of the app (lime accent, lavender cards) — see the app screenshots in public/screens. */
+/* The app's «Лайм» dark theme (co-shell core/designsystem PaletteSpecs.LimeSpec + darkNeutrals). Dark only. */
 @theme {
-  --color-lime: #c6f432;
-  --color-lime-soft: #e9fbb0;
-  --color-ink: #1b2410;
-  --color-muted: #5b6150;
-  --color-card: #f1eefc;
-  --color-card-line: #dcd6f5;
-  --color-paper: #fbfcf7;
-  --color-night: #0e110b;
-  --color-night-card: #1b1f17;
-  --color-night-line: #2d3327;
+  --color-page: #101707;
+  --color-deep: #0a0f05;
+  --color-surface: #1c270a;
+  --color-raised: #29252a;
+  --color-line: #2f4012;
+  --color-fg: #ececeb;
+  --color-muted: #b3b5b0;
+  --color-lime: #b8ff2e;
+  --color-on-lime: #0e1f00;
+  --color-violet: #c27bff;
+  --color-sun: #ffe14d;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
+:root { color-scheme: dark; interpolate-size: allow-keywords; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
-body { @apply bg-paper text-ink antialiased dark:bg-night dark:text-neutral-100; }
-.hero-glow { background: radial-gradient(60% 60% at 70% 20%, #e3fb8f 0%, transparent 70%), radial-gradient(50% 50% at 10% 80%, #e4defd 0%, transparent 70%); }
-@media (prefers-color-scheme: dark) {
-  .hero-glow { background: radial-gradient(60% 60% at 70% 20%, #2f3f0d 0%, transparent 70%), radial-gradient(50% 50% at 10% 80%, #221d3a 0%, transparent 70%); }
+body { @apply bg-page text-fg antialiased; }
+::selection { background: var(--color-lime); color: var(--color-on-lime); }
+
+.hero-glow { position: relative; isolation: isolate; }
+.hero-glow::before {
+  content: ""; position: absolute; inset: 0 0 -30% 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(55% 60% at 75% 25%, rgb(184 255 46 / 0.16) 0%, transparent 70%),
+    radial-gradient(45% 50% at 10% 85%, rgb(194 123 255 / 0.14) 0%, transparent 70%);
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
 }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/*
+ * Motion — only the app's springs (src/springs.css from Motion.kt; co-shell docs/agents/motion.md §«Темп»):
+ * press → spatial-fast to the Tactile depth (Primary 0.90, Control 0.93, Surface 0.97), release → bouncy;
+ * moves and sizes → spatial; colour and alpha → effects. No other durations or curves.
+ */
+.btn-lime, .chip, .card-hover, .phone { transition: transform var(--bouncy-d) var(--bouncy-e), translate var(--bouncy-d) var(--bouncy-e), rotate var(--bouncy-d) var(--bouncy-e), scale var(--bouncy-d) var(--bouncy-e), box-shadow var(--effects-d) var(--effects-e), background-color var(--effects-d) var(--effects-e), color var(--effects-d) var(--effects-e), border-color var(--effects-d) var(--effects-e); }
+.btn-lime:hover, .chip:hover, .card-hover:hover, .phone:hover { transition: transform var(--spatial-fast-d) var(--spatial-fast-e), translate var(--spatial-fast-d) var(--spatial-fast-e), rotate var(--spatial-fast-d) var(--spatial-fast-e), scale var(--spatial-fast-d) var(--spatial-fast-e), box-shadow var(--effects-d) var(--effects-e), background-color var(--effects-d) var(--effects-e), color var(--effects-d) var(--effects-e), border-color var(--effects-d) var(--effects-e); }
+.btn-lime:active, .chip:active, .card-hover:active, .phone:active { transition-duration: var(--spatial-fast-d); transition-timing-function: var(--spatial-fast-e); }
+
+/* Primary button (Tactile.Primary): lifts and glows on hover, presses to 0.90. */
+.btn-lime { @apply bg-lime text-on-lime; }
+.btn-lime:hover { transform: translateY(-3px); box-shadow: 0 10px 40px -6px rgb(184 255 46 / 0.55); }
+.btn-lime:active { transform: scale(0.9); box-shadow: 0 0 0 0 rgb(184 255 46 / 0); }
+
+/* Chips, toggles, small links (Tactile.Control): 0.93. */
+.chip:hover { background: var(--color-surface); color: var(--color-fg); }
+.chip:active { transform: scale(0.93); }
+
+/* Links: an underline grows from the left (spatial), colour on effects. */
+.link { position: relative; transition: color var(--effects-d) var(--effects-e); }
+.link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; border-radius: 2px;
+  background: var(--color-lime); transform: scaleX(0); transform-origin: left; transition: transform var(--spatial-d) var(--spatial-e);
+}
+.link:hover { color: var(--color-fg); }
+.link:hover::after, .link:focus-visible::after { transform: scaleX(1); }
+
+/* Cards (Tactile.Surface): lift on hover, 0.97 on press. */
+.card-hover:hover { transform: translateY(-4px); border-color: rgb(184 255 46 / 0.45); box-shadow: 0 18px 50px -20px rgb(184 255 46 / 0.35); }
+.card-hover:active { transform: scale(0.97); }
+
+/* Phones: straighten and grow a little on hover. */
+.phone:hover { rotate: 0deg; scale: 1.03; box-shadow: 0 30px 80px -20px rgb(184 255 46 / 0.4); }
+.phone:active { scale: 0.97; }
+
+/* Sliding pill of a two-way switch (spatial-fast, like the app's tab pill). */
+.pill { transition: transform var(--spatial-fast-d) var(--spatial-fast-e), translate var(--spatial-fast-d) var(--spatial-fast-e), rotate var(--spatial-fast-d) var(--spatial-fast-e), scale var(--spatial-fast-d) var(--spatial-fast-e); }
+.fade { transition: opacity var(--effects-d) var(--effects-e); }
+
+/* Accordions: height on spatial (Chromium), the text appears on effects, the «+» turns on spatial. */
+details::details-content { block-size: 0; overflow: hidden; transition: block-size var(--spatial-d) var(--spatial-e), content-visibility var(--spatial-d) allow-discrete; }
+details[open]::details-content { block-size: auto; }
+details[open] .reveal-body { animation: appear var(--effects-d) var(--effects-e); }
+.turn { transition: transform var(--spatial-d) var(--spatial-e), translate var(--spatial-d) var(--spatial-e), rotate var(--spatial-d) var(--spatial-e), scale var(--spatial-d) var(--spatial-e), background-color var(--effects-d) var(--effects-e), color var(--effects-d) var(--effects-e); }
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
+@keyframes appear { from { opacity: 0; } }
+
+/* Scroll reveal: only when scripts run (html.js), so the page is whole without them. Slide on spatial-slow, alpha on effects-slow. */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--effects-slow-d) var(--effects-slow-e), transform var(--spatial-slow-d) var(--spatial-slow-e); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+/* Hero entrance: the same slide, one after another. */
+.rise { animation: rise-move var(--spatial-slow-d) var(--spatial-slow-e) both, appear var(--effects-slow-d) var(--effects-slow-e) both; }
+.rise-2 { animation-delay: 60ms; } .rise-3 { animation-delay: 120ms; } .rise-4 { animation-delay: 180ms; }
+@keyframes rise-move { from { transform: translateY(18px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}

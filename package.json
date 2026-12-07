@@ -10,7 +10,8 @@
     "preview": "vite preview --host 127.0.0.1 --port 5181",
     "lint": "eslint --max-warnings=0 .",
     "test": "vitest run",
-    "check": "npm run lint && npm test && npm run build && node --test scripts/tests/*.test.mjs"
+    "check": "npm run lint && npm test && npm run build && node --test scripts/tests/*.test.mjs",
+    "springs": "node scripts/springs.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.88.0",

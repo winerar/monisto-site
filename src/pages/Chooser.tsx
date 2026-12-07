@@ -4,7 +4,7 @@ import { LANGS } from '../i18n/types'
 export function Chooser() {
   return (
     <p className="p-10 text-center text-lg">
-      {LANGS.map(({ code, label }) => <a key={code} href={`/${code}/`} className="mx-3 underline">{label}</a>)}
+      {LANGS.map(({ code, label }) => <a key={code} href={`/${code}/`} className="link mx-3">{label}</a>)}
     </p>
   )
 }

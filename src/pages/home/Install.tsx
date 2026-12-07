@@ -1,4 +1,4 @@
-import { KeyRound, RefreshCw } from 'lucide-react'
+import { ChevronDown, KeyRound, RefreshCw } from 'lucide-react'
 import { fill, INSTALL } from '../../i18n'
 import type { Lang, Texts } from '../../i18n/types'
 import { noteItems, RELEASE } from '../../release/release'
@@ -9,21 +9,21 @@ import { Download } from './Download'
 export function Install({ t, lang }: { t: Texts; lang: Lang }) {
   const notes = noteItems(RELEASE.notes)
   return (
-    <Section id="install" title={t.install.h2} className="rounded-[2.5rem] bg-card dark:bg-night-card">
+    <Section id="install" title={t.install.h2} className="rounded-[2.5rem] border border-line bg-surface/60">
       <ol className="grid gap-6 md:grid-cols-2">
         {INSTALL[lang].map((step, i) => (
-          <li key={i} className="flex gap-4 rounded-3xl bg-paper p-5 dark:bg-night">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lime font-mono font-bold text-ink">{i + 1}</span>
+          <li key={i} className="card-hover flex gap-4 rounded-3xl border border-line bg-page p-5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lime font-mono font-bold text-on-lime">{i + 1}</span>
             <div>
               <p className="font-semibold">{step.title}</p>
-              {step.hint && <p className="mt-1 text-sm text-muted dark:text-neutral-400">{step.hint}</p>}
+              {step.hint && <p className="mt-1 text-sm text-muted">{step.hint}</p>}
               {step.dialog && (
-                <div aria-hidden="true" className="mt-3 rounded-2xl border border-card-line p-3 text-sm dark:border-night-line">
+                <div aria-hidden="true" className="mt-3 rounded-2xl border border-line bg-raised/60 p-3 text-sm">
                   <b>{step.dialog.title}</b>
-                  <p className="text-muted dark:text-neutral-400">{step.dialog.text}</p>
+                  <p className="text-muted">{step.dialog.text}</p>
                   <div className="mt-2 flex justify-end gap-3 text-xs">
                     <span className="px-2 py-1 text-muted">{step.dialog.cancel}</span>
-                    <span className="rounded-full border-2 border-lime px-2 py-1 font-semibold">{step.dialog.action}</span>
+                    <span className="rounded-full border-2 border-lime px-2 py-1 font-semibold text-lime">{step.dialog.action}</span>
                   </div>
                 </div>
               )}
@@ -37,9 +37,9 @@ export function Install({ t, lang }: { t: Texts; lang: Lang }) {
       </div>
       <div className="mt-10"><Download t={t} /></div>
       {lang === 'ru' && notes.length > 0 && (
-        <details className="mt-8 rounded-3xl bg-paper p-5 dark:bg-night">
-          <summary className="font-semibold">{fill(t.install.news, { version: RELEASE.versionName })}</summary>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted dark:text-neutral-400">
+        <details className="group mt-8 rounded-3xl border border-line bg-page p-5">
+          <summary className="flex items-center justify-between font-semibold">{fill(t.install.news, { version: RELEASE.versionName })}<ChevronDown className="turn h-5 w-5 group-open:rotate-180" aria-hidden="true" /></summary>
+          <ul className="reveal-body mt-3 list-disc space-y-2 pl-5 text-sm text-muted">
             {notes.map((n, i) => <li key={i}>{n}</li>)}
           </ul>
         </details>
@@ -51,8 +51,8 @@ export function Install({ t, lang }: { t: Texts; lang: Lang }) {
 function Note({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
   return (
     <div className="flex gap-3">
-      <span className="mt-0.5 text-ink dark:text-lime" aria-hidden="true">{icon}</span>
-      <div><b>{title}</b><p className="text-muted dark:text-neutral-400">{text}</p></div>
+      <span className="mt-0.5 text-lime" aria-hidden="true">{icon}</span>
+      <div><b>{title}</b><p className="text-muted">{text}</p></div>
     </div>
   )
 }

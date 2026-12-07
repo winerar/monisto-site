@@ -20,10 +20,10 @@ export function headFor(route: Route): { lang: string; head: string } {
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}">`,
     `<meta name="robots" content="${ROBOTS}">`,
-    `<meta name="theme-color" content="#c6f432">`,
+    `<meta name="theme-color" content="#101707">`,
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(description)}">`,
-    `<meta property="og:image" content="${SITE_URL}screens/home-light.webp">`,
+    `<meta property="og:image" content="${SITE_URL}screens/home-dark.webp">`,
     alternates,
   ].join('')
   return { lang, head }

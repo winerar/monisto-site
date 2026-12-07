@@ -1,21 +1,25 @@
 import { Plus } from 'lucide-react'
 import type { Texts } from '../../i18n/types'
+import { Reveal } from '../../ui/Reveal'
 import { Section } from '../../ui/Section'
 
+/** Questions: each opens smoothly; the «+» turns into «×». */
 export function Faq({ t }: { t: Texts }) {
   return (
     <Section id="faq" title={t.faq.h2}>
-      <div className="divide-y divide-card-line border-y border-card-line dark:divide-night-line dark:border-night-line">
+      <Reveal className="flex flex-col gap-3">
         {t.faq.items.map((qa) => (
-          <details key={qa.q} className="group py-5">
+          <details key={qa.q} className="card-hover group rounded-2xl border border-line bg-surface/50 px-5 py-4 open:border-lime/40 hover:translate-y-0 active:scale-100">
             <summary className="flex items-center justify-between gap-4 text-lg font-semibold">
               {qa.q}
-              <Plus className="h-5 w-5 shrink-0 transition group-open:rotate-45" aria-hidden="true" />
+              <span className="turn flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-raised text-lime group-open:rotate-45 group-open:bg-lime group-open:text-on-lime">
+                <Plus className="h-5 w-5" aria-hidden="true" />
+              </span>
             </summary>
-            <p className="mt-3 max-w-3xl text-muted dark:text-neutral-400">{qa.a}</p>
+            <p className="reveal-body mt-3 max-w-3xl text-muted">{qa.a}</p>
           </details>
         ))}
-      </div>
+      </Reveal>
     </Section>
   )
 }
