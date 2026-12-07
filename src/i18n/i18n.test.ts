@@ -18,7 +18,7 @@ describe('texts', () => {
 
   it('every screen named in the texts exists in light and dark', () => {
     for (const { code } of LANGS) {
-      const screens = [...TEXTS[code].features.items, ...TEXTS[code].gallery.items].map((x) => x.screen)
+      const screens = TEXTS[code].gallery.items.map((x) => x.screen)
       for (const s of screens) for (const theme of ['light', 'dark']) {
         expect(existsSync(`public/screens/${s}-${theme}.webp`), `${s}-${theme}`).toBe(true)
       }
@@ -33,5 +33,13 @@ describe('texts', () => {
   it('the app is for any family, not only for two (owner 2026-12-07)', () => {
     const all = JSON.stringify([TEXTS, LEGAL, INSTALL])
     expect(all).not.toMatch(/двоих|вдво[её]м|для двух|for two|para dos|entre dos/i)
+  })
+
+  it('installing needs no invitation code: the last step is signing in with Google (owner, 2026-12-07)', () => {
+    const asks = /введите код|enter your invitation|introduce tu código/i
+    for (const { code } of LANGS) {
+      for (const step of INSTALL[code]) expect(step.title, code).not.toMatch(asks)
+      expect(INSTALL[code].at(-1)!.title, code).toMatch(/Google/)
+    }
   })
 })

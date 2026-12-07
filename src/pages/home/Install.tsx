@@ -5,7 +5,7 @@ import { noteItems, RELEASE } from '../../release/release'
 import { Section } from '../../ui/Section'
 import { Download } from './Download'
 
-/** Install steps with a sketch of each system window (the button to press is outlined), invite code, updates, what's new. */
+/** Install steps with a sketch of each system window (the button to press is outlined), updates, what's new. */
 export function Install({ t, lang }: { t: Texts; lang: Lang }) {
   const notes = noteItems(RELEASE.notes)
   return (
@@ -32,7 +32,6 @@ export function Install({ t, lang }: { t: Texts; lang: Lang }) {
         ))}
       </ol>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <Note icon={<Icon name="person_add" />} title={t.install.inviteTitle} text={t.install.inviteText} />
         <Note icon={<Icon name="refresh" />} title={t.install.updateTitle} text={t.install.updateText} />
       </div>
       <div className="mt-10"><Download t={t} /></div>

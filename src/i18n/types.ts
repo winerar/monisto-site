@@ -6,7 +6,7 @@ export const LANGS: { code: Lang; label: string }[] = [
   { code: 'es', label: 'Español' },
 ]
 
-export type Feature = { icon: FeatureIcon; title: string; text: string; screen: string; alt: string }
+export type Feature = { icon: FeatureIcon; title: string; text: string }
 export type FeatureIcon = 'family' | 'currency' | 'quick' | 'offline' | 'reports' | 'goals' | 'trips'
 export type Shot = { screen: string; caption: string }
 export type Qa = { q: string; a: string }
@@ -20,7 +20,7 @@ export type Texts = {
   qr: { title: string; text: string }
   features: { h2: string; lead: string; items: Feature[] }
   gallery: { h2: string; light: string; dark: string; prev: string; next: string; items: Shot[] }
-  install: { h2: string; inviteTitle: string; inviteText: string; updateTitle: string; updateText: string; news: string }
+  install: { h2: string; updateTitle: string; updateText: string; news: string }
   faq: { h2: string; items: Qa[] }
   story: { h2: string; lead: string; items: Milestone[] }
   footer: { note: string; privacy: string; delete: string; contact: string }
