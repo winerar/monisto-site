@@ -3,6 +3,7 @@ import type { Texts } from './types'
 export const en: Texts = {
   title: 'Monisto — family budget app for Android',
   description: 'All your family’s spending in one app: any currency, even offline. Everyone on their own phone.',
+  skip: 'Skip to content',
   nav: { features: 'Features', screens: 'Screens', install: 'Install', faq: 'FAQ', story: 'Story' },
   hero: {
     kicker: 'Family budget for Android',
@@ -34,6 +35,7 @@ export const en: Texts = {
     dark: 'Dark',
     prev: 'Previous',
     next: 'Next',
+    dot: 'Go to {n} of {total}',
     items: [
       { screen: 'home', caption: 'Overview' },
       { screen: 'entry', caption: 'New entry' },
