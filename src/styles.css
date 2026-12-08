@@ -19,8 +19,8 @@
 }
 
 /* The app's fonts (co-shell core/designsystem/res/font, OFL — public/fonts/*-OFL.txt): Onest for text, JetBrains Mono for numbers. */
-@font-face { font-family: "Onest"; src: url("/fonts/onest.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains_mono.ttf") format("truetype"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Onest"; src: url("/fonts/onest.woff2") format("woff2"), url("/fonts/onest.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains_mono.woff2") format("woff2"), url("/fonts/jetbrains_mono.ttf") format("truetype"); font-weight: 100 800; font-display: swap; }
 
 :root { color-scheme: dark; interpolate-size: allow-keywords; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5180",
     "release": "node scripts/fetch-release.mjs",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/assets.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 5181",
     "lint": "eslint --max-warnings=0 .",
     "test": "vitest run",
@@ -14,12 +14,14 @@
     "springs": "node scripts/springs.mjs"
   },
   "dependencies": {
+    "preact": "^10.29.8",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/qrcode": "^1.5.6",
@@ -29,6 +31,7 @@
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",

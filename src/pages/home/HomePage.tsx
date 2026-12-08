@@ -1,6 +1,5 @@
 import { TEXTS } from '../../i18n'
 import type { Lang } from '../../i18n/types'
-import { SITE_URL } from '../../site'
 import { Faq } from './Faq'
 import { Features } from './Features'
 import { Footer } from './Footer'
@@ -16,7 +15,7 @@ export function HomePage({ lang }: { lang: Lang }) {
     <>
       <Header t={t} lang={lang} />
       <main>
-        <Hero t={t} url={`${SITE_URL}${lang}/`} />
+        <Hero t={t} lang={lang} />
         <Features t={t} />
         <Gallery t={t} />
         <Install t={t} lang={lang} />

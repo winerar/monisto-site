@@ -1,0 +1,76 @@
+import { describe, expect, it } from 'vitest'
+import { render, ROUTES } from '../entry-server'
+import { TEXTS } from '../i18n'
+import { llmsTxt, robotsTxt, sitemapXml, webManifest } from './files'
+import { homeJsonLd, serializeJsonLd } from './jsonLd'
+import { robotsOf } from './pages'
+import { qrSvg } from './qr'
+
+const jsonLdOf = (head: string) => JSON.parse(head.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1])
+
+describe('seo', () => {
+  it('every page has its canonical address and all its language versions with x-default', () => {
+    for (const { path } of ROUTES) {
+      const { head } = render(path)
+      expect(head).toContain(`<link rel="canonical" href="https://monisto.app${path}">`)
+      for (const l of ['ru', 'en', 'es', 'x-default']) expect(head).toMatch(new RegExp(`hreflang="${l}" href="https://monisto\\.app/`))
+    }
+    expect(render('/privacy/es/').head).toContain('hreflang="ru" href="https://monisto.app/privacy/ru/"')
+    expect(render('/ru/').head).toContain('hreflang="x-default" href="https://monisto.app/"')
+  })
+
+  it('pages have a full social preview in their language', () => {
+    const { head } = render('/es/')
+    for (const p of ['og:type', 'og:url', 'og:title', 'og:description', 'og:site_name', 'og:image', 'og:image:alt'])
+      expect(head).toContain(`property="${p}"`)
+    expect(head).toContain('property="og:locale" content="es_ES"')
+    expect(head).toContain('name="twitter:card" content="summary"')
+    expect(head).toContain(`content="${TEXTS.es.title}"`)
+  })
+
+  it('home pages describe the free Android app and the FAQ in structured data', () => {
+    const data = jsonLdOf(render('/en/').head)
+    const app = data['@graph'].find((n: { '@type': string }) => n['@type'] === 'MobileApplication')
+    expect(app).toMatchObject({ name: 'Monisto', operatingSystem: 'Android 8.0+', offers: { price: 0 } })
+    expect(app.downloadUrl).toMatch(/\.apk$/)
+    const faq = data['@graph'].find((n: { '@type': string }) => n['@type'] === 'FAQPage')
+    expect(faq.mainEntity).toHaveLength(TEXTS.en.faq.items.length)
+    expect(render('/privacy/en/').head).not.toContain('ld+json')
+  })
+
+  it('structured data cannot close its script tag', () => {
+    const json = serializeJsonLd({ a: '</script><script>x()</script>' })
+    expect(json).not.toContain('<')
+    expect(JSON.parse(json)).toEqual({ a: '</script><script>x()</script>' })
+    expect(JSON.stringify(homeJsonLd(TEXTS.ru, 'ru'))).toContain(TEXTS.ru.faq.items[0].q)
+  })
+
+  it('closed: every page noindex and no sitemap in robots.txt; open: home pages in search, legal pages not', () => {
+    const route = (path: string) => ROUTES.find((r) => r.path === path)!.route
+    expect(robotsOf(route('/ru/'), false)).toBe('noindex, nofollow')
+    expect(robotsOf(route('/ru/'), true)).toMatch(/^index, follow/)
+    expect(robotsOf(route('/privacy/ru/'), true)).toBe('noindex, follow')
+    expect(robotsTxt(false)).not.toContain('Sitemap')
+    expect(robotsTxt(true)).toContain('Sitemap: https://monisto.app/sitemap.xml')
+    expect(robotsTxt(false)).not.toMatch(/Disallow: \//)
+  })
+
+  it('the sitemap lists the home pages and the chooser, not legal pages', () => {
+    const xml = sitemapXml()
+    for (const p of ['/', '/ru/', '/en/', '/es/']) expect(xml).toContain(`<loc>https://monisto.app${p}</loc>`)
+    expect(xml).not.toContain('<loc>https://monisto.app/privacy/')
+  })
+
+  it('manifest, llms.txt and QR codes', () => {
+    const m = JSON.parse(webManifest())
+    expect(m.icons.map((i: { purpose: string }) => i.purpose)).toContain('maskable')
+    expect(llmsTxt()).toMatch(/^# Monisto\n\n> /)
+    expect(llmsTxt()).toContain('https://monisto.app/privacy/es/')
+    expect(qrSvg('https://monisto.app/ru/')).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="-2 -2 \d+ \d+"><path d="M/)
+  })
+
+  it('only the home pages load the app script', () => {
+    expect(render('/ru/').scripts).toBe(true)
+    for (const p of ['/', '/privacy/ru/', '/delete/en/']) expect(render(p).scripts).toBe(false)
+  })
+})
