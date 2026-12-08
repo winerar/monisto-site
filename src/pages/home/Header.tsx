@@ -16,6 +16,10 @@ export function Header({ t, lang }: { t: Texts; lang: Lang }) {
         </nav>
         <div className="ml-auto md:ml-0"><LangSwitch lang={lang} only={HOME_LANGS} /></div>
       </div>
+      {/* Phones: the same sections as a strip of chips under the logo (scrolls sideways if it does not fit). */}
+      <nav className="no-scrollbar -mt-1 flex gap-1 overflow-x-auto px-3 pb-2 text-sm md:hidden">
+        {links.map(([id, label]) => <a key={id} href={`#${id}`} className="chip shrink-0 rounded-full px-3 py-1.5 text-muted">{label}</a>)}
+      </nav>
     </header>
   )
 }

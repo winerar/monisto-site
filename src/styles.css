@@ -24,6 +24,7 @@
 
 :root { color-scheme: dark; interpolate-size: allow-keywords; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (width < 48rem) { html { scroll-padding-top: 7rem; } } /* the header is taller on phones: logo + section chips */
 body { @apply bg-page text-fg antialiased; }
 ::selection { background: var(--color-lime); color: var(--color-on-lime); }
 
@@ -96,6 +97,16 @@ details > summary::-webkit-details-marker { display: none; }
 .rise { animation: rise-move var(--spatial-slow-d) var(--spatial-slow-e) both, appear var(--effects-slow-d) var(--effects-slow-e) both; }
 .rise-2 { animation-delay: 60ms; } .rise-3 { animation-delay: 120ms; } .rise-4 { animation-delay: 180ms; }
 @keyframes rise-move { from { transform: translateY(18px); } }
+
+/* Phones: the download bar slides up from the bottom (spatial) and fades (effects) once no download button is on screen. */
+.sticky-dl { transition: transform var(--spatial-d) var(--spatial-e), opacity var(--effects-d) var(--effects-e); }
+.sticky-dl[data-hidden="true"] { transform: translateY(160%); opacity: 0; pointer-events: none; }
+
+/* Screens full size: the dialog grows in (spatial) and fades in with its backdrop (effects). */
+.lightbox[open] { animation: lightbox-in var(--spatial-d) var(--spatial-e) both, appear var(--effects-d) var(--effects-e) both; }
+.lightbox::backdrop { background: rgb(5 8 5 / 0.85); backdrop-filter: blur(6px); }
+.lightbox[open]::backdrop { animation: appear var(--effects-d) var(--effects-e) both; }
+@keyframes lightbox-in { from { transform: scale(0.9); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

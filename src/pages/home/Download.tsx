@@ -2,11 +2,12 @@ import { Icon } from '../../icons/Icon'
 import { fill } from '../../i18n'
 import type { Texts } from '../../i18n/types'
 import { RELEASE, sizeMb } from '../../release/release'
+import { CopyButton } from './CopyButton'
 
 /** The download button with version, size and checksum; the same block in the hero and after the install steps. */
 export function Download({ t }: { t: Texts }) {
   return (
-    <div className="flex flex-col items-start gap-3">
+    <div data-download className="flex flex-col items-start gap-3">
       <a href={RELEASE.apk} className="btn-lime inline-flex items-center gap-3 rounded-full px-7 py-4 text-lg font-semibold">
         <Icon name="download" className="h-6 w-6" />
         {t.hero.download}
@@ -18,7 +19,10 @@ export function Download({ t }: { t: Texts }) {
           <Icon name="shield_lock" className="h-5 w-5 text-lime" />{t.hero.sha}
           <span className="turn inline-flex group-open:rotate-180"><Icon name="keyboard_arrow_down" className="h-5 w-5" /></span>
         </summary>
-        <code className="reveal-body mt-2 block max-w-sm break-all rounded-xl border border-line bg-deep p-3 font-mono text-xs text-fg">{RELEASE.sha256}</code>
+        <div className="reveal-body">
+          <code className="mt-2 block max-w-sm break-all rounded-xl border border-line bg-deep p-3 font-mono text-xs text-fg">{RELEASE.sha256}</code>
+          <CopyButton text={RELEASE.sha256} label={t.hero.copy} done={t.hero.copied} />
+        </div>
       </details>
     </div>
   )

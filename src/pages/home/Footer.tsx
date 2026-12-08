@@ -11,7 +11,7 @@ export function Footer({ t, lang }: { t: Texts; lang: Lang }) {
           <a href={`/delete/${lang}/`} className="link">{t.footer.delete}</a>
         </div>
       </div>
-      <p className="mx-auto max-w-6xl px-5 pb-10 text-sm text-muted">{t.footer.contact}</p>
+      <p className="mx-auto max-w-6xl px-5 pb-28 text-sm text-muted md:pb-10">{t.footer.contact}</p>
     </footer>
   )
 }

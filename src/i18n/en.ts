@@ -14,6 +14,8 @@ export const en: Texts = {
     meta: 'Version {version} · Android 8+ · updates automatically',
     sha: 'SHA-256 checksum',
     alt: 'The Overview screen of the app',
+    copy: 'Copy',
+    copied: 'Copied',
   },
   qr: { title: 'On a computer?', text: 'Point your phone’s camera at the code to open this page on the phone.' },
   features: {
@@ -36,6 +38,8 @@ export const en: Texts = {
     prev: 'Previous',
     next: 'Next',
     dot: 'Go to {n} of {total}',
+    open: 'Open “{name}” full size',
+    close: 'Close',
     items: [
       { screen: 'home', caption: 'Overview' },
       { screen: 'entry', caption: 'New entry' },

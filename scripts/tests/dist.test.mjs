@@ -51,3 +51,9 @@ test('the Monisto icon «М6», not the old Co-Shell shell (owner, 2026-12-08)',
     assert.doesNotMatch(svg, /M37,48\.5 L71,48\.5/, `${f} is the old shell`)
   }
 })
+
+test('the social preview is a 1200×630 PNG', () => {
+  const png = readFileSync('dist/og.png')
+  assert.equal(png.toString('ascii', 1, 4), 'PNG')
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630])
+})
