@@ -28,16 +28,11 @@
 ## Публикация
 `.github/workflows/deploy.yml`: push в `main`, раз в сутки, вручную и по `repository_dispatch: release`.
 
-Проверки и публикация идут на ноутбуке владельца (раннер с меткой `laptop`, минуты Actions не тратятся), как у приложения.
-Пока ноутбук выключен или спит, задачи ждут в очереди (до суток). Срочно без ноутбука: Settings → Variables → `RUNNER` = `ubuntu-latest`
-(тратит минуты; удалить переменную — снова ноутбук). Раннер ставится один раз, рядом с раннером co-shell в той же Ubuntu (WSL):
-1. github.com/winerar/monisto-site → **Settings → Actions → Runners → New self-hosted runner**, скопировать токен из `--token …`.
-2. Скачать [scripts/setup-runner.sh](https://github.com/winerar/monisto-site/blob/main/scripts/setup-runner.sh) (**Download raw file**)
-   и в Ubuntu: `bash /mnt/c/Users/<имя>/Downloads/setup-runner.sh <токен>`. Ноутбук будит та же задача Windows, что и раннер co-shell.
+Репозиторий публичный: Actions и артефакты бесплатны, всё идёт на машинах GitHub (`ubuntu-latest`). Свой раннер в публичном
+репозитории не ставить — чужой PR запустил бы на нём свой код.
 
 Один раз (владелец):
-1. **Settings → Pages → Source: GitHub Actions.** Для приватного репозитория Pages есть только на платном плане —
-   иначе сделать репозиторий публичным (секретов в нём нет).
+1. **Settings → Pages → Source: GitHub Actions.**
 2. Porkbun, DNS `monisto.app`: A-записи `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`;
    `www` → CNAME `winerar.github.io`. MX (переадресацию почты) не трогать.
 3. **Settings → Pages → Custom domain: `monisto.app`** → дождаться проверки → **Enforce HTTPS**.
