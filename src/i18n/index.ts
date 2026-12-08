@@ -7,7 +7,7 @@ import type { Lang, Texts } from './types'
 
 export const TEXTS: Record<Lang, Texts> = { ru, en, es }
 
-export type InstallStep = { title: string; hint: string; dialog: { title: string; text: string; cancel: string; action: string } | null }
+export type InstallStep = { title: string; hint?: string; dialog: { title: string; text: string; cancel: string; action: string } | null }
 /** Install steps (exported from co-shell scripts/landing_texts.py, the first landing). */
 export const INSTALL: Record<Lang, InstallStep[]> = Object.fromEntries(
   Object.entries(install).map(([lang, v]) => [lang, v.install]),
