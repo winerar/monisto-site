@@ -23,7 +23,7 @@ export function Install({ t, lang }: { t: Texts; lang: Lang }) {
                   <p className="text-muted">{step.dialog.text}</p>
                   <div className="mt-2 flex flex-wrap justify-end gap-3 text-sm">
                     <span className="px-2 py-1 text-muted">{step.dialog.cancel}</span>
-                    <span className="rounded-full border-2 border-lime px-2 py-1 font-semibold text-lime">{step.dialog.action}</span>
+                    <span className="rounded-[1rem] border-2 border-lime px-2.5 py-1 text-center font-semibold text-lime">{step.dialog.action}</span>
                   </div>
                 </div>
               )}

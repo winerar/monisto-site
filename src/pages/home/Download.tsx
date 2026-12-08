@@ -8,10 +8,10 @@ import { CopyButton } from './CopyButton'
 export function Download({ t }: { t: Texts }) {
   return (
     <div data-download className="flex flex-col items-start gap-3">
-      <a href={RELEASE.apk} className="btn-lime inline-flex items-center gap-3 rounded-full px-7 py-4 text-lg font-semibold">
+      <a href={RELEASE.apk} className="btn-lime inline-flex items-center gap-3 whitespace-nowrap rounded-full px-6 py-3.5 text-base font-semibold sm:px-7 sm:py-4 sm:text-lg">
         <Icon name="download" className="h-6 w-6" />
         {t.hero.download}
-        <span className="font-mono text-sm font-normal opacity-70">{sizeMb(RELEASE.size)} {t.hero.mb}</span>
+        <span className="font-mono text-sm font-normal opacity-70 max-[359px]:hidden">{sizeMb(RELEASE.size)} {t.hero.mb}</span>
       </a>
       <p className="text-sm text-muted">{fill(t.hero.meta, { version: RELEASE.versionName })}</p>
       <details className="group text-sm text-muted">

@@ -13,7 +13,7 @@ export function Features({ t }: { t: Texts }) {
     <Section id="features" title={t.features.h2} lead={t.features.lead}>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {t.features.items.map((f, i) => (
-          <Reveal key={f.icon} delay={(i % 3) * 60} className={i === 0 ? 'lg:col-span-2' : ''}>
+          <Reveal key={f.icon} delay={(i % 3) * 60} className={i === 0 ? 'sm:col-span-2' : i === t.features.items.length - 1 ? 'lg:col-span-2' : ''}>
             <article className="card-hover group h-full rounded-3xl border border-line bg-surface/60 p-6">
               <span className="turn inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lime text-on-lime group-hover:-rotate-6 group-hover:scale-110">
                 <Icon name={ICONS[f.icon]} className="h-7 w-7" />
