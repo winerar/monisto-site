@@ -25,7 +25,7 @@ test('SEO files, icons and fonts are built', () => {
     'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'fonts/onest.woff2', 'fonts/jetbrains_mono.woff2', 'qr/ru.svg'])
     assert.ok(existsSync(`dist/${p}`) && statSync(`dist/${p}`).size > 0, p)
   const html = readFileSync('dist/ru/index.html', 'utf8')
-  for (const href of ['/favicon.ico', '/app-icon-small.svg', '/icons/apple-touch-icon.png', '/site.webmanifest', '/fonts/onest.woff2'])
+  for (const href of ['/favicon.ico', '/app-icon.svg', '/icons/apple-touch-icon.png', '/site.webmanifest', '/fonts/onest.woff2'])
     assert.ok(html.includes(`href="${href}"`), href)
   for (const font of ['onest', 'jetbrains_mono'])
     assert.ok(statSync(`dist/fonts/${font}.woff2`).size < statSync(`dist/fonts/${font}.ttf`).size / 1.5, `${font}.woff2 is light`)
@@ -45,7 +45,7 @@ test('the web fonts have every letter the pages show', () => {
 })
 
 test('the Monisto icon «М6», not the old Co-Shell shell (owner, 2026-12-08)', () => {
-  for (const f of ['public/app-icon.svg', 'public/app-icon-small.svg']) {
+  for (const f of ['public/app-icon.svg']) {
     const svg = readFileSync(f, 'utf8')
     assert.match(svg, /fill="#B266FF"/, f)
     assert.doesNotMatch(svg, /M37,48\.5 L71,48\.5/, `${f} is the old shell`)
