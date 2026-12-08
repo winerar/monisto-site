@@ -15,8 +15,8 @@ export function Features({ t }: { t: Texts }) {
         {t.features.items.map((f, i) => (
           <Reveal key={f.icon} delay={(i % 3) * 60} className={i === 0 ? 'lg:col-span-2' : ''}>
             <article className="card-hover group h-full rounded-3xl border border-line bg-surface/60 p-6">
-              <span className="turn inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-lime text-on-lime group-hover:-rotate-6 group-hover:scale-110">
-                <Icon name={ICONS[f.icon]} className="h-6 w-6" />
+              <span className="turn inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lime text-on-lime group-hover:-rotate-6 group-hover:scale-110">
+                <Icon name={ICONS[f.icon]} className="h-7 w-7" />
               </span>
               <h3 className="mt-4 text-xl font-semibold">{f.title}</h3>
               <p className="mt-2 text-muted">{f.text}</p>
