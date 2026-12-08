@@ -32,8 +32,8 @@
     }
    },
    {
-    "title": "Откройте приложение и введите код приглашения.",
-    "hint": "",
+    "title": "Откройте приложение и войдите через Google.",
+    "hint": "Кода приглашения не нужно.",
     "dialog": null
    }
   ]
@@ -71,8 +71,8 @@
     }
    },
    {
-    "title": "Open the app and enter your invitation code.",
-    "hint": "",
+    "title": "Open the app and sign in with Google.",
+    "hint": "No invitation code needed.",
     "dialog": null
    }
   ]
@@ -110,8 +110,8 @@
     }
    },
    {
-    "title": "Abre la app e introduce tu código de invitación.",
-    "hint": "",
+    "title": "Abre la app e inicia sesión con Google.",
+    "hint": "No hace falta código de invitación.",
     "dialog": null
    }
   ]
