@@ -1,5 +1,5 @@
 // After `vite build`: icons and fonts in the formats browsers want, made from the app's own files (rule 5).
-//  - public/app-icon-small.svg → favicon.ico (16, 32, 48); public/app-icon.svg → icons/icon-192|512.png, icons/maskable-512.png, icons/apple-touch-icon.png
+//  - public/app-icon.svg → favicon.ico (16, 32, 48), icons/icon-192|512.png, icons/maskable-512.png, icons/apple-touch-icon.png
 //  - public/fonts/*.ttf → fonts/*.woff2, only the letters the site can show (Latin, Cyrillic, punctuation, currency signs)
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { Resvg } from '@resvg/resvg-js'
@@ -8,8 +8,6 @@ import subsetFont from 'subset-font'
 const root = new URL('../', import.meta.url)
 const out = (p) => new URL(`dist/${p}`, root)
 const svg = await readFile(new URL('public/app-icon.svg', root), 'utf8')
-/** The simplified icon for ≤ 36 px (tab, favicon.ico), as in the app's design. */
-const small = await readFile(new URL('public/app-icon-small.svg', root), 'utf8')
 
 /** The icon without its rounded corners, on its own background, with `pad` of the side around it (masks cut the rest). */
 export function fullBleed(source, pad) {
@@ -46,7 +44,7 @@ const fontText = FONT_RANGES.flatMap(([a, b]) => Array.from({ length: b - a + 1 
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   await mkdir(out('icons'), { recursive: true })
-  await writeFile(out('favicon.ico'), ico([16, 32, 48].map((size) => ({ size, data: png(small, size) }))))
+  await writeFile(out('favicon.ico'), ico([16, 32, 48].map((size) => ({ size, data: png(svg, size) }))))
   await writeFile(out('icons/icon-192.png'), png(svg, 192))
   await writeFile(out('icons/icon-512.png'), png(svg, 512))
   await writeFile(out('icons/maskable-512.png'), png(fullBleed(svg, 0.1), 512))
