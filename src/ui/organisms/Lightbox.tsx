@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Icon } from '../../icons/Icon'
+import { IconButton } from '../atoms/IconButton'
 
 /** A screen full size in a modal dialog: Esc, the «×» or a tap outside the picture closes it. */
 export function Lightbox({ src, alt, close, onClose }: { src: string | null; alt: string; close: string; onClose: () => void }) {
@@ -16,10 +16,8 @@ export function Lightbox({ src, alt, close, onClose }: { src: string | null; alt
       {src && (
         <div className="relative">
           <img src={src} alt={alt} className="block h-[min(88vh,1041px)] w-auto rounded-[1.8rem] border-[6px] border-raised" />
-          <button type="button" onClick={onClose} aria-label={close} autoFocus
-            className="chip absolute -top-3 -right-3 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-page text-fg">
-            <Icon name="close" />
-          </button>
+          <IconButton icon="close" onClick={onClose} label={close} autoFocus
+            className="absolute -top-3 -right-3 flex h-11 w-11 border border-line bg-page text-fg" />
         </div>
       )}
     </dialog>

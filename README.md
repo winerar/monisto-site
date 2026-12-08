@@ -17,6 +17,12 @@
 ## Где что
 - Тексты — `src/i18n/{ru,en,es}.ts` (одна форма, тест следит); установка и политика — `install.json`, `legal.json`
   (перенесены из `co-shell/scripts/landing_texts.py` и `privacy_pages.py`).
+- Компоненты — atomic design (тест `layers.test.mjs`: слой берёт только из предыдущих):
+  - `src/ui/atoms` — Container, Chip, IconButton, PrimaryLink, Card, Badge, IconTile, Chevron, Logo, Reveal;
+  - `src/ui/molecules` — DownloadButton, Brand, Disclosure, TitleText, PhoneFrame/Screen, Phone, CopyButton, LangSwitch, QrHint;
+  - `src/ui/organisms` — Header, Footer, Section, DownloadBlock, StickyDownload, Carousel, Lightbox;
+  - `src/templates` — LandingTemplate (главная), DocumentTemplate (политика, удаление);
+  - `src/pages` — разделы главной (`home/`), `legal/`, `Chooser`. Иконки приложения — `src/icons/Icon.tsx`.
 - Страницы — `src/routes.ts`: `/` (выбор языка), `/<lang>/`, `/privacy/<lang>/`, `/delete/<lang>/` — те же пути, что у старого лендинга.
   Главная пока только на русском (`HOME_LANGS` в `src/site.ts`; экраны приложения русские): `/en/` и `/es/` ведут на `/ru/`,
   тексты en/es остаются в `src/i18n/`. Политика и удаление — на всех трёх языках: на них ссылается приложение.
