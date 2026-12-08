@@ -1,6 +1,7 @@
 import type { Lang, Texts } from '../../i18n/types'
 import { LangSwitch } from '../../ui/LangSwitch'
 import { Logo } from '../../ui/Logo'
+import { HOME_LANGS } from '../../site'
 
 export function Header({ t, lang }: { t: Texts; lang: Lang }) {
   const links: [string, string][] = [
@@ -13,7 +14,7 @@ export function Header({ t, lang }: { t: Texts; lang: Lang }) {
         <nav className="hidden flex-1 gap-6 text-sm text-muted md:flex">
           {links.map(([id, label]) => <a key={id} href={`#${id}`} className="link">{label}</a>)}
         </nav>
-        <div className="ml-auto md:ml-0"><LangSwitch lang={lang} /></div>
+        <div className="ml-auto md:ml-0"><LangSwitch lang={lang} only={HOME_LANGS} /></div>
       </div>
     </header>
   )

@@ -6,7 +6,7 @@ import { routeFor, ROUTES } from './routes'
 export { ROUTES }
 export { llmsTxt, robotsTxt, sitemapXml, webManifest } from './seo/files'
 export { qrSvg } from './seo/qr'
-export { abs } from './site'
+export { abs, HOME_LANGS } from './site'
 
 /** Static HTML of one page for the prerender (scripts/prerender.mjs); `scripts: false` — the page works without JS. */
 export function render(path: string) {

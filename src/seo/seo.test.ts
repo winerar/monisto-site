@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { render, ROUTES } from '../entry-server'
-import { TEXTS } from '../i18n'
+import { LEGAL, TEXTS } from '../i18n'
 import { llmsTxt, robotsTxt, sitemapXml, webManifest } from './files'
 import { homeJsonLd, serializeJsonLd } from './jsonLd'
 import { robotsOf } from './pages'
@@ -9,32 +9,49 @@ import { qrSvg } from './qr'
 const jsonLdOf = (head: string) => JSON.parse(head.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1])
 
 describe('seo', () => {
-  it('every page has its canonical address and all its language versions with x-default', () => {
-    for (const { path } of ROUTES) {
+  it('every page has its canonical address and its language versions with x-default', () => {
+    for (const { path, route } of ROUTES) {
+      if (route.kind === 'redirect') continue
       const { head } = render(path)
       expect(head).toContain(`<link rel="canonical" href="https://monisto.app${path}">`)
-      for (const l of ['ru', 'en', 'es', 'x-default']) expect(head).toMatch(new RegExp(`hreflang="${l}" href="https://monisto\\.app/`))
+      const langs = route.kind === 'privacy' || route.kind === 'delete' ? ['ru', 'en', 'es'] : ['ru']
+      for (const l of [...langs, 'x-default']) expect(head).toMatch(new RegExp(`hreflang="${l}" href="https://monisto\\.app/`))
     }
     expect(render('/privacy/es/').head).toContain('hreflang="ru" href="https://monisto.app/privacy/ru/"')
     expect(render('/ru/').head).toContain('hreflang="x-default" href="https://monisto.app/"')
+    expect(render('/ru/').head).not.toContain('hreflang="en"')
+  })
+
+  it('home is Russian only for now: /en/ and /es/ send to /ru/, legal pages stay in every language (owner, 2026-12-08)', () => {
+    for (const p of ['/en/', '/es/']) {
+      const { head, html, scripts } = render(p)
+      expect(head).toContain('<meta http-equiv="refresh" content="0; url=/ru/">')
+      expect(head).toContain('<link rel="canonical" href="https://monisto.app/ru/">')
+      expect(head).toContain('noindex')
+      expect(html).toContain('href="/ru/"')
+      expect(scripts).toBe(false)
+    }
+    expect(render('/privacy/en/').html).toContain('href="/privacy/es/"')
+    expect(render('/ru/').html).not.toMatch(/href="\/(en|es)\/"/)
+    expect(render('/').head).toContain(`'ru';location.replace`)
   })
 
   it('pages have a full social preview in their language', () => {
-    const { head } = render('/es/')
+    const { head } = render('/privacy/es/')
     for (const p of ['og:type', 'og:url', 'og:title', 'og:description', 'og:site_name', 'og:image', 'og:image:alt'])
       expect(head).toContain(`property="${p}"`)
     expect(head).toContain('property="og:locale" content="es_ES"')
     expect(head).toContain('name="twitter:card" content="summary"')
-    expect(head).toContain(`content="${TEXTS.es.title}"`)
+    expect(head).toContain(`content="${LEGAL.es.privacy_title}"`)
   })
 
   it('home pages describe the free Android app and the FAQ in structured data', () => {
-    const data = jsonLdOf(render('/en/').head)
+    const data = jsonLdOf(render('/ru/').head)
     const app = data['@graph'].find((n: { '@type': string }) => n['@type'] === 'MobileApplication')
     expect(app).toMatchObject({ name: 'Monisto', operatingSystem: 'Android 8.0+', offers: { price: 0 } })
     expect(app.downloadUrl).toMatch(/\.apk$/)
     const faq = data['@graph'].find((n: { '@type': string }) => n['@type'] === 'FAQPage')
-    expect(faq.mainEntity).toHaveLength(TEXTS.en.faq.items.length)
+    expect(faq.mainEntity).toHaveLength(TEXTS.ru.faq.items.length)
     expect(render('/privacy/en/').head).not.toContain('ld+json')
   })
 
@@ -57,20 +74,21 @@ describe('seo', () => {
 
   it('the sitemap lists the home pages and the chooser, not legal pages', () => {
     const xml = sitemapXml()
-    for (const p of ['/', '/ru/', '/en/', '/es/']) expect(xml).toContain(`<loc>https://monisto.app${p}</loc>`)
+    for (const p of ['/', '/ru/']) expect(xml).toContain(`<loc>https://monisto.app${p}</loc>`)
+    expect(xml).not.toContain('<loc>https://monisto.app/en/')
     expect(xml).not.toContain('<loc>https://monisto.app/privacy/')
   })
 
   it('manifest, llms.txt and QR codes', () => {
     const m = JSON.parse(webManifest())
     expect(m.icons.map((i: { purpose: string }) => i.purpose)).toContain('maskable')
-    expect(llmsTxt()).toMatch(/^# Monisto\n\n> /)
+    expect(llmsTxt()).toContain(`> ${TEXTS.ru.description}`)
     expect(llmsTxt()).toContain('https://monisto.app/privacy/es/')
     expect(qrSvg('https://monisto.app/ru/')).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="-2 -2 \d+ \d+"><path d="M/)
   })
 
   it('only the home pages load the app script', () => {
     expect(render('/ru/').scripts).toBe(true)
-    for (const p of ['/', '/privacy/ru/', '/delete/en/']) expect(render(p).scripts).toBe(false)
+    for (const p of ['/', '/en/', '/privacy/ru/', '/delete/en/']) expect(render(p).scripts).toBe(false)
   })
 })

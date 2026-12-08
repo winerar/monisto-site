@@ -1,6 +1,6 @@
 import type { Lang, Texts } from '../i18n/types'
 import { RELEASE } from '../release/release'
-import { abs, SITE_NAME } from '../site'
+import { abs, HOME_LANGS, SITE_NAME } from '../site'
 import { pathOf } from './pages'
 
 /** JSON inside <script type="application/ld+json">: `<` is escaped so a text can never close the tag. */
@@ -12,7 +12,7 @@ export function homeJsonLd(t: Texts, lang: Lang) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', '@id': `${abs('/')}#website`, url: abs('/'), name: SITE_NAME, inLanguage: ['ru', 'en', 'es'] },
+      { '@type': 'WebSite', '@id': `${abs('/')}#website`, url: abs('/'), name: SITE_NAME, inLanguage: HOME_LANGS },
       {
         '@type': 'WebPage', '@id': `${url}#page`, url, name: t.title, description: t.description, inLanguage: lang,
         isPartOf: { '@id': `${abs('/')}#website` }, about: { '@id': `${abs('/')}#app` },
