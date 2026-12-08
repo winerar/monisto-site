@@ -21,7 +21,7 @@ export function Install({ t, lang }: { t: Texts; lang: Lang }) {
                 <div aria-hidden="true" className="mt-3 rounded-2xl border border-line bg-raised/60 p-3 text-sm">
                   <b>{step.dialog.title}</b>
                   <p className="text-muted">{step.dialog.text}</p>
-                  <div className="mt-2 flex justify-end gap-3 text-xs">
+                  <div className="mt-2 flex flex-wrap justify-end gap-3 text-sm">
                     <span className="px-2 py-1 text-muted">{step.dialog.cancel}</span>
                     <span className="rounded-full border-2 border-lime px-2 py-1 font-semibold text-lime">{step.dialog.action}</span>
                   </div>

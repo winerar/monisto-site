@@ -101,7 +101,7 @@ export function Carousel({ items, label, prev, next }: { items: ReactNode[]; lab
         <div className="flex gap-2" role="tablist">
           {Array.from({ length: last + 1 }, (_, i) => (
             <button key={i} type="button" role="tab" aria-selected={i === index} aria-label={`${i + 1}`} onClick={() => go(i)}
-              className={`dot h-2.5 rounded-full ${i === index ? 'w-8 bg-lime' : 'w-2.5 bg-line hover:bg-muted'}`} />
+              className={`dot h-3 rounded-full ${i === index ? 'w-9 bg-lime' : 'w-3 bg-line hover:bg-muted'}`} />
           ))}
         </div>
         <div className="flex gap-2">

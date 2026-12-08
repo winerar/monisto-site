@@ -14,7 +14,7 @@ export function Hero({ t, lang }: { t: Texts; lang: Lang }) {
           <div className="rise rise-4 mt-8"><Download t={t} /></div>
           <Qr t={t} lang={lang} />
         </div>
-        <div className="rise rise-3"><Phone screen="home" alt={t.hero.alt} eager className="mx-auto w-64 rotate-2 sm:w-72" /></div>
+        <div className="rise rise-3"><Phone screen="home" alt={t.hero.alt} eager className="mx-auto w-56 rotate-2 sm:w-72" /></div>
       </div>
     </div>
   )
