@@ -10,7 +10,7 @@ export function LegalPage({ kind, lang }: { kind: 'privacy' | 'delete'; lang: La
   return (
     <div className="mx-auto max-w-2xl px-5 py-10">
       <div className="flex items-center justify-between">
-        <a href={`/${lang}/`} className="group flex items-center gap-2 font-semibold"><Logo className="h-7 w-7" />Monisto</a>
+        <a href={`/${lang}/`} className="group flex items-center gap-2 font-semibold"><Logo className="h-8 w-8" />Monisto</a>
         <LangSwitch lang={lang} base={`/${kind}/`} />
       </div>
       <nav className="mt-8 flex gap-4 text-sm text-muted">
