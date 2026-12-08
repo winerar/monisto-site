@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from '../../icons/Icon'
+import { fill } from '../../i18n'
 
 /**
  * A carousel on the app's springs: big side arrows (desktop), arrows and dots below, drag (mouse or finger),
@@ -7,7 +8,7 @@ import { Icon } from '../../icons/Icon'
  * `transform` on the spatial spring (`.slide`); while dragging it follows the pointer, on release it snaps to the
  * nearest card, or to the next one on a flick.
  */
-export function Carousel({ items, label, prev, next }: { items: ReactNode[]; label: string; prev: string; next: string }) {
+export function Carousel({ items, label, prev, next, dot }: { items: ReactNode[]; label: string; prev: string; next: string; dot: string }) {
   const viewport = useRef<HTMLDivElement>(null)
   const [wanted, setIndex] = useState(0)
   const [step, setStep] = useState(0)
@@ -98,9 +99,9 @@ export function Carousel({ items, label, prev, next }: { items: ReactNode[]; lab
       </div>
       </div>
       <div className="flex items-center justify-between gap-4">
-        <div className="flex gap-2" role="tablist">
+        <div className="flex gap-2">
           {Array.from({ length: last + 1 }, (_, i) => (
-            <button key={i} type="button" role="tab" aria-selected={i === index} aria-label={`${i + 1}`} onClick={() => go(i)}
+            <button key={i} type="button" aria-current={i === index ? 'true' : undefined} aria-label={fill(dot, { n: `${i + 1}`, total: `${last + 1}` })} onClick={() => go(i)}
               className={`dot h-3 rounded-full ${i === index ? 'w-9 bg-lime' : 'w-3 bg-line hover:bg-muted'}`} />
           ))}
         </div>

@@ -3,6 +3,7 @@ import type { Texts } from './types'
 export const ru: Texts = {
   title: 'Monisto — семейный бюджет для Android',
   description: 'Все траты семьи в одном приложении: в любой валюте, даже без интернета. У каждого на своём телефоне.',
+  skip: 'Перейти к содержанию',
   nav: { features: 'Возможности', screens: 'Экраны', install: 'Установка', faq: 'Вопросы', story: 'История' },
   hero: {
     kicker: 'Семейный бюджет для Android',
@@ -34,6 +35,7 @@ export const ru: Texts = {
     dark: 'Тёмная',
     prev: 'Назад',
     next: 'Дальше',
+    dot: 'Перейти к {n} из {total}',
     items: [
       { screen: 'home', caption: 'Обзор' },
       { screen: 'entry', caption: 'Новая запись' },

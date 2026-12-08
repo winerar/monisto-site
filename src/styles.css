@@ -101,3 +101,9 @@ details > summary::-webkit-details-marker { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Keyboard: a clear lime ring on whatever has focus (never on mouse clicks), and a «skip to content» link on the first Tab. */
+:focus-visible { outline: 2px solid var(--color-lime); outline-offset: 3px; }
+main:focus-visible { outline: none; }
+.skip-link { position: fixed; left: 1rem; top: 0.75rem; z-index: 50; transform: translateY(-200%); border-radius: 9999px; background: var(--color-lime); color: var(--color-on-lime); padding: 0.5rem 1rem; font-weight: 600; transition: transform var(--spatial-d) var(--spatial-e); }
+.skip-link:focus-visible { transform: none; }

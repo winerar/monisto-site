@@ -20,7 +20,7 @@ export function Gallery({ t }: { t: Texts }) {
           </button>
         ))}
       </div>
-      <Carousel label={t.gallery.h2} prev={t.gallery.prev} next={t.gallery.next} items={t.gallery.items.map((s) => (
+      <Carousel label={t.gallery.h2} prev={t.gallery.prev} next={t.gallery.next} dot={t.gallery.dot} items={t.gallery.items.map((s) => (
         <>
           <div className="phone relative aspect-[480/1041] overflow-hidden rounded-[2.2rem] border-[6px] border-raised bg-raised">
             {(['dark', 'light'] as Theme[]).map((th) => (

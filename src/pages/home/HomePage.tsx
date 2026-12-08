@@ -13,8 +13,9 @@ export function HomePage({ lang }: { lang: Lang }) {
   const t = TEXTS[lang]
   return (
     <>
+      <a href="#main" className="skip-link">{t.skip}</a>
       <Header t={t} lang={lang} />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero t={t} lang={lang} />
         <Features t={t} />
         <Gallery t={t} />

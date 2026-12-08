@@ -92,3 +92,14 @@ describe('seo', () => {
     for (const p of ['/', '/en/', '/privacy/ru/', '/delete/en/']) expect(render(p).scripts).toBe(false)
   })
 })
+
+describe('accessibility and speed', () => {
+  it('home: skip link to the main content, the first screen image preloaded, carousel dots say where they lead', () => {
+    const { html, head } = render('/ru/')
+    expect(html).toMatch(/<a href="#main" class="skip-link">Перейти к содержанию<\/a>/)
+    expect(html).toContain('id="main"')
+    expect(head).toContain('<link rel="preload" as="image" href="/screens/home-dark.webp" fetchpriority="high">')
+    expect(html).toContain('aria-label="Перейти к 1 из ')
+    expect(html).not.toContain('role="tab"')
+  })
+})

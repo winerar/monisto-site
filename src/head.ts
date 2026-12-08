@@ -57,6 +57,8 @@ export function headFor(route: Route): { lang: string; head: string } {
     meta('name', 'twitter:description', description),
     meta('name', 'twitter:image', IMAGE.url),
     meta('name', 'twitter:image:alt', t.hero.alt),
+    // The first screen's phone: the biggest image above the fold (LCP) — fetched before the CSS and scripts ask for it.
+    ...(route.kind === 'home' ? ['<link rel="preload" as="image" href="/screens/home-dark.webp" fetchpriority="high">'] : []),
     ...(route.kind === 'home' ? [`<script type="application/ld+json">${serializeJsonLd(homeJsonLd(t, lang))}</script>`] : []),
   ]
   return { lang, head: head.join('') }
