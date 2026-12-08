@@ -18,7 +18,7 @@ export function Gallery({ t }: { t: Texts }) {
         <span aria-hidden="true" className={`pill absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-lime ${theme === 'light' ? 'translate-x-full' : ''}`} />
         {options.map(([value, label]) => (
           <button key={value} type="button" aria-pressed={theme === value} onClick={() => setTheme(value)}
-            className={`chip relative z-10 rounded-full px-5 py-1.5 text-sm font-medium hover:bg-transparent ${theme === value ? 'text-on-lime hover:text-on-lime' : 'text-muted'}`}>
+            className={`chip relative z-10 rounded-full px-5 py-1.5 text-sm font-medium ${theme === value ? 'text-on-lime' : 'text-muted'}`}>
             {label}
           </button>
         ))}

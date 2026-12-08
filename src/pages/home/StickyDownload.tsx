@@ -24,10 +24,10 @@ export function StickyDownload({ t }: { t: Texts }) {
   return (
     <div data-hidden={!show} aria-hidden={!show} className="sticky-dl fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 md:hidden">
       <a href={RELEASE.apk} tabIndex={show ? 0 : -1}
-        className="btn-lime flex items-center justify-center gap-3 rounded-full px-6 py-3.5 text-base font-semibold shadow-2xl shadow-black/60">
+        className="btn-lime flex items-center justify-center gap-3 whitespace-nowrap rounded-full px-6 py-3.5 text-base font-semibold shadow-2xl shadow-black/60">
         <Icon name="download" className="h-5 w-5" />
         {t.hero.download}
-        <span className="font-mono text-sm font-normal opacity-70">{sizeMb(RELEASE.size)} {t.hero.mb}</span>
+        <span className="font-mono text-sm font-normal opacity-70 max-[359px]:hidden">{sizeMb(RELEASE.size)} {t.hero.mb}</span>
       </a>
     </div>
   )

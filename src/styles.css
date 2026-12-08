@@ -50,11 +50,13 @@ body { @apply bg-page text-fg antialiased; }
 
 /* Primary button (Tactile.Primary): lifts and glows on hover, presses to 0.90. */
 .btn-lime { @apply bg-lime text-on-lime; }
-.btn-lime:hover { transform: translateY(-3px); box-shadow: 0 10px 40px -6px rgb(184 255 46 / 0.55); }
+@media (hover: hover) { .btn-lime:hover { transform: translateY(-3px); box-shadow: 0 10px 40px -6px rgb(184 255 46 / 0.55); } }
 .btn-lime:active { transform: scale(0.9); box-shadow: 0 0 0 0 rgb(184 255 46 / 0); }
 
-/* Chips, toggles, small links (Tactile.Control): 0.93. */
-.chip:hover { background: var(--color-surface); color: var(--color-fg); }
+/* Chips, toggles, small links (Tactile.Control): 0.93. Hover looks only where a pointer hovers: on a phone a tap leaves :hover stuck. */
+@media (hover: hover) { .chip:hover { background: var(--color-surface); color: var(--color-fg); } }
+/* A two-way switch keeps its sliding pill visible under the pointer. */
+@media (hover: hover) { .chip[aria-pressed]:hover { background: transparent; } .chip[aria-pressed="true"]:hover { color: var(--color-on-lime); } }
 .chip:active { transform: scale(0.93); }
 
 /* Links: an underline grows from the left (spatial), colour on effects. */
@@ -63,15 +65,16 @@ body { @apply bg-page text-fg antialiased; }
   content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; border-radius: 2px;
   background: var(--color-lime); transform: scaleX(0); transform-origin: left; transition: transform var(--spatial-d) var(--spatial-e);
 }
-.link:hover { color: var(--color-fg); }
-.link:hover::after, .link:focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) { .link:hover { color: var(--color-fg); } }
+.link:focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) { .link:hover::after { transform: scaleX(1); } }
 
 /* Cards (Tactile.Surface): lift on hover, 0.97 on press. */
-.card-hover:hover { transform: translateY(-4px); border-color: rgb(184 255 46 / 0.45); box-shadow: 0 18px 50px -20px rgb(184 255 46 / 0.35); }
+@media (hover: hover) { .card-hover:hover { transform: translateY(-4px); border-color: rgb(184 255 46 / 0.45); box-shadow: 0 18px 50px -20px rgb(184 255 46 / 0.35); } }
 .card-hover:active { transform: scale(0.97); }
 
 /* Phones: straighten and grow a little on hover. */
-.phone:hover { rotate: 0deg; scale: 1.03; box-shadow: 0 30px 80px -20px rgb(184 255 46 / 0.4); }
+@media (hover: hover) { .phone:hover { rotate: 0deg; scale: 1.03; box-shadow: 0 30px 80px -20px rgb(184 255 46 / 0.4); } }
 .phone:active { scale: 0.97; }
 
 /* Sliding pill of a two-way switch (spatial-fast, like the app's tab pill). */
