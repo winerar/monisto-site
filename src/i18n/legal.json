@@ -12,7 +12,7 @@
    },
    {
     "kind": "p",
-    "value": "Операции, счета, категории и бюджеты хранятся на вашем телефоне. Приложение работает без интернета и не требует учётной записи."
+    "value": "Записи, счета, категории и бюджеты хранятся на вашем телефоне. Приложение работает без интернета и не требует учётной записи."
    },
    {
     "kind": "h2",
@@ -20,7 +20,7 @@
    },
    {
     "kind": "p",
-    "value": "Если вы включили «Семью», общие данные синхронизируются через Google Firestore: только участникам вашей семьи. Для входа используется ваша учётная запись Google; мы храним её идентификатор и имя участника."
+    "value": "Если вы включили «Семью», общие записи хранятся в Google Firestore, и видят их только участники вашей семьи. Входите вы через аккаунт Google; мы храним только его идентификатор и ваше имя в семье."
    },
    {
     "kind": "h2",
@@ -29,9 +29,9 @@
    {
     "kind": "ul",
     "value": [
-     "Курсы валют: приложение скачивает общедоступные курсы; ваши операции и суммы туда не передаются.",
-     "Отзыв: то, что вы написали сами, файлы, которые вы приложили (например, образец чека), версия приложения, модель телефона, случайный номер установки и статус синхронизации. Операции и суммы не прикладываются.",
-     "Код приглашения (закрытое тестирование): код и случайный номер установки сохраняются в нашей базе, чтобы считать телефоны на один код; приложение иногда проверяет, действует ли код.",
+     "Курсы валют: приложение скачивает общедоступные курсы; ваши записи и суммы туда не уходят.",
+     "Отзыв: то, что вы написали сами, файлы, которые вы приложили (например, образец чека), версия приложения, модель телефона, случайный номер установки и статус синхронизации. Записи и суммы не прикладываются.",
+     "Код приглашения (закрытое тестирование): код и случайный номер установки сохраняются в нашей базе, чтобы знать, на скольких телефонах он используется. Иногда приложение проверяет, действует ли код.",
      "Обновления: приложение проверяет, вышла ли новая версия, и скачивает её с GitHub."
     ]
    },
@@ -57,7 +57,7 @@
    },
    {
     "kind": "p",
-    "value": "Вы можете в любой момент удалить свои данные: как — на странице «Удалить данные»."
+    "value": "Свои данные можно удалить в любой момент. Как это сделать, написано на странице «Удалить данные»."
    }
   ],
   "delete": [
@@ -86,7 +86,7 @@
    },
    {
     "kind": "p",
-    "value": "Напишите нам из приложения: «Ещё → Отзыв». Укажите, какие данные удалить; ответим и удалим в разумный срок."
+    "value": "Напишите нам из приложения: «Ещё → Отзыв». Укажите, что удалить, — мы ответим и удалим."
    }
   ]
  },
@@ -103,7 +103,7 @@
    },
    {
     "kind": "p",
-    "value": "Transactions, accounts, categories and budgets are stored on your phone. The app works offline and needs no account."
+    "value": "Entries, accounts, categories and budgets are stored on your phone. The app works offline and needs no account."
    },
    {
     "kind": "h2",
@@ -111,7 +111,7 @@
    },
    {
     "kind": "p",
-    "value": "If you turn on “Family”, shared data syncs through Google Firestore, only for the members of your family. Sign-in uses your Google account; we store its identifier and your member name."
+    "value": "If you turn on “Family”, shared entries are stored in Google Firestore, and only the members of your family can see them. You sign in with your Google account; we keep only its identifier and your name in the family."
    },
    {
     "kind": "h2",
@@ -120,9 +120,9 @@
    {
     "kind": "ul",
     "value": [
-     "Exchange rates: the app downloads public rates; your transactions and amounts are not sent.",
-     "Feedback: what you wrote, files you attached yourself (for example, a receipt sample), the app version, the phone model, a random installation number and the sync status. Transactions and amounts are not attached.",
-     "Invitation code (closed test): the code and a random installation number are stored in our database to count phones per code; the app checks now and then whether the code is still valid.",
+     "Exchange rates: the app downloads public rates; your entries and amounts are not sent.",
+     "Feedback: what you wrote, files you attached yourself (for example, a receipt sample), the app version, the phone model, a random installation number and the sync status. Entries and amounts are not attached.",
+     "Invitation code (closed test): the code and a random installation number are stored in our database to know how many phones use it. Now and then the app checks whether the code is still valid.",
      "Updates: the app checks whether a new version is out and downloads it from GitHub."
     ]
    },
@@ -148,7 +148,7 @@
    },
    {
     "kind": "p",
-    "value": "You can delete your data at any time: see the “Delete data” page."
+    "value": "You can delete your data at any time. The “Delete data” page shows how."
    }
   ],
   "delete": [
@@ -173,11 +173,11 @@
    },
    {
     "kind": "h2",
-    "value": "Cannot delete?"
+    "value": "Can’t delete it?"
    },
    {
     "kind": "p",
-    "value": "Write to us from the app: “More → Feedback”. Say which data to delete; we will reply and delete it within a reasonable time."
+    "value": "Write to us from the app: “More → Feedback”. Tell us what to delete, and we’ll reply and delete it."
    }
   ]
  },
@@ -202,7 +202,7 @@
    },
    {
     "kind": "p",
-    "value": "Si activas «Familia», los datos compartidos se sincronizan con Google Firestore, solo para los miembros de tu familia. El acceso usa tu cuenta de Google; guardamos su identificador y tu nombre de miembro."
+    "value": "Si activas «Familia», los movimientos compartidos se guardan en Google Firestore y solo los ven los miembros de tu familia. Entras con tu cuenta de Google; guardamos solo su identificador y tu nombre en la familia."
    },
    {
     "kind": "h2",
@@ -213,7 +213,7 @@
     "value": [
      "Tipos de cambio: la app descarga tipos públicos; tus movimientos e importes no se envían.",
      "Comentarios: lo que escribes, los archivos que adjuntas tú (por ejemplo, un ticket de muestra), la versión de la app, el modelo del teléfono, un número de instalación aleatorio y el estado de la sincronización. No se adjuntan movimientos ni importes.",
-     "Código de invitación (prueba cerrada): el código y un número de instalación aleatorio se guardan en nuestra base de datos para contar los teléfonos por código; la app comprueba de vez en cuando si el código sigue valiendo.",
+     "Código de invitación (prueba cerrada): el código y un número de instalación aleatorio se guardan en nuestra base de datos para saber en cuántos teléfonos se usa. De vez en cuando la app comprueba si el código sigue valiendo.",
      "Actualizaciones: la app comprueba si hay una versión nueva y la descarga de GitHub."
     ]
    },
@@ -239,7 +239,7 @@
    },
    {
     "kind": "p",
-    "value": "Puedes eliminar tus datos en cualquier momento: mira la página «Eliminar datos»."
+    "value": "Puedes eliminar tus datos en cualquier momento. La página «Eliminar datos» explica cómo."
    }
   ],
   "delete": [
@@ -268,7 +268,7 @@
    },
    {
     "kind": "p",
-    "value": "Escríbenos desde la app: «Más → Opinión». Indica qué datos borrar; responderemos y los eliminaremos en un plazo razonable."
+    "value": "Escríbenos desde la app: «Más → Opinión». Dinos qué datos borrar: te responderemos y los eliminaremos."
    }
   ]
  }

@@ -3,7 +3,7 @@
   "install": [
    {
     "title": "Нажмите «Скачать».",
-    "hint": "Браузер может предупредить про файл APK — так он делает со всеми приложениями не из Google Play.",
+    "hint": "Браузер может спросить, точно ли скачивать файл. Так он спрашивает про все приложения не из Google Play.",
     "dialog": {
      "title": "Скачать файл?",
      "text": "Файлы этого типа могут навредить устройству.",
@@ -22,8 +22,8 @@
     }
    },
    {
-    "title": "Если телефон предупредит о проверке — установите всё равно.",
-    "hint": "Так Android встречает приложения не из Google Play. Данные остаются на телефоне.",
+    "title": "Если телефон скажет, что приложение не проверено, нажмите «Всё равно установить».",
+    "hint": "Это обычное предупреждение, оно бывает у всех приложений не из Google Play.",
     "dialog": {
      "title": "Play Protect",
      "text": "Это приложение не проверялось.",
@@ -42,7 +42,7 @@
   "install": [
    {
     "title": "Tap “Download”.",
-    "hint": "Your browser may warn about the APK file — it does so for every app not from Google Play.",
+    "hint": "Your browser may ask if you really want the file. It asks that about every app not from Google Play.",
     "dialog": {
      "title": "Download file?",
      "text": "This type of file can harm your device.",
@@ -61,8 +61,8 @@
     }
    },
    {
-    "title": "If the phone warns about a check, install anyway.",
-    "hint": "Android does this for apps from outside Google Play. Your data stays on the phone.",
+    "title": "If the phone says the app hasn’t been checked, tap “Install anyway”.",
+    "hint": "It’s a normal warning for every app not from Google Play.",
     "dialog": {
      "title": "Play Protect",
      "text": "This app hasn’t been checked.",
@@ -81,7 +81,7 @@
   "install": [
    {
     "title": "Toca «Descargar».",
-    "hint": "El navegador puede avisar del archivo APK: lo hace con todas las apps que no son de Google Play.",
+    "hint": "El navegador puede preguntar si de verdad quieres el archivo. Lo pregunta con todas las apps que no son de Google Play.",
     "dialog": {
      "title": "¿Descargar archivo?",
      "text": "Este tipo de archivo puede dañar tu dispositivo.",
@@ -100,8 +100,8 @@
     }
    },
    {
-    "title": "Si el teléfono avisa de una revisión, instala de todos modos.",
-    "hint": "Android lo hace con las apps que no son de Google Play. Tus datos se quedan en el teléfono.",
+    "title": "Si el teléfono dice que la app no se ha revisado, toca «Instalar de todos modos».",
+    "hint": "Es un aviso normal con todas las apps que no son de Google Play.",
     "dialog": {
      "title": "Play Protect",
      "text": "Esta app no se ha revisado.",
