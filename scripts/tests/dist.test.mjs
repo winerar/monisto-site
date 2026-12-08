@@ -1,16 +1,53 @@
-// After `npm run build`: every page is a static file and the domain file is in place.
+// After `npm run build`: every page is a static file, the domain file, SEO files, icons and fonts are in place.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import { FONT_RANGES } from '../assets.mjs'
+
+const pages = ['ru', 'en', 'es'].flatMap((lang) => ['', 'privacy/', 'delete/'].map((base) => ({ lang, base, file: `dist/${base}${lang}/index.html` })))
 
 test('dist has every page, CNAME and .nojekyll', () => {
   for (const p of ['index.html', '404.html', 'CNAME', '.nojekyll'])
     assert.ok(existsSync(`dist/${p}`), p)
-  for (const lang of ['ru', 'en', 'es'])
-    for (const base of ['', 'privacy/', 'delete/']) {
-      const html = readFileSync(`dist/${base}${lang}/index.html`, 'utf8')
-      assert.match(html, new RegExp(`<html lang="${lang}">`))
-      assert.match(html, /noindex, nofollow/)
-    }
+  for (const { lang, base, file } of pages) {
+    const html = readFileSync(file, 'utf8')
+    const home = base === '' && lang !== 'ru'
+    assert.match(html, new RegExp(`<html lang="${home ? 'ru' : lang}">`), file)
+    if (home) assert.match(html, /http-equiv="refresh" content="0; url=\/ru\/"/, file)
+    assert.match(html, /noindex, nofollow/)
+  }
   assert.equal(readFileSync('dist/CNAME', 'utf8').trim(), 'monisto.app')
+})
+
+test('SEO files, icons and fonts are built', () => {
+  for (const p of ['robots.txt', 'sitemap.xml', 'site.webmanifest', 'llms.txt', 'favicon.ico', 'icons/icon-192.png', 'icons/icon-512.png',
+    'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'fonts/onest.woff2', 'fonts/jetbrains_mono.woff2', 'qr/ru.svg'])
+    assert.ok(existsSync(`dist/${p}`) && statSync(`dist/${p}`).size > 0, p)
+  const html = readFileSync('dist/ru/index.html', 'utf8')
+  for (const href of ['/favicon.ico', '/app-icon-small.svg', '/icons/apple-touch-icon.png', '/site.webmanifest', '/fonts/onest.woff2'])
+    assert.ok(html.includes(`href="${href}"`), href)
+  for (const font of ['onest', 'jetbrains_mono'])
+    assert.ok(statSync(`dist/fonts/${font}.woff2`).size < statSync(`dist/fonts/${font}.ttf`).size / 1.5, `${font}.woff2 is light`)
+})
+
+test('legal pages and the chooser load no app script; home pages do', () => {
+  for (const { lang, base, file } of pages) assert.equal(/<script type="module"/.test(readFileSync(file, 'utf8')), base === '' && lang === 'ru', file)
+  assert.doesNotMatch(readFileSync('dist/index.html', 'utf8'), /<script type="module"/)
+})
+
+test('the web fonts have every letter the pages show', () => {
+  const inFont = (c) => FONT_RANGES.some(([a, b]) => c >= a && c <= b)
+  const text = (dir) => readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => readFileSync(join(dir, f), 'utf8')).join('')
+  const visible = text('dist').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ')
+  const missing = [...new Set([...visible].map((c) => c.codePointAt(0)))].filter((c) => c > 0x20 && !inFont(c))
+  assert.deepEqual(missing.map((c) => `U+${c.toString(16)} ${String.fromCodePoint(c)}`), [])
+})
+
+test('the Monisto icon «М6», not the old Co-Shell shell (owner, 2026-12-08)', () => {
+  for (const f of ['public/app-icon.svg', 'public/app-icon-small.svg']) {
+    const svg = readFileSync(f, 'utf8')
+    assert.match(svg, /fill="#B266FF"/, f)
+    assert.doesNotMatch(svg, /M37,48\.5 L71,48\.5/, `${f} is the old shell`)
+  }
 })

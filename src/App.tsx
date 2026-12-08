@@ -8,6 +8,7 @@ export function App({ route }: { route: Route }) {
     case 'home': return <HomePage lang={route.lang} />
     case 'privacy':
     case 'delete': return <LegalPage kind={route.kind} lang={route.lang} />
+    case 'redirect': return <p className="p-10 text-center text-lg"><a href={route.to} className="link">Monisto</a></p>
     default: return <Chooser />
   }
 }

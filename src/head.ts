@@ -1,30 +1,63 @@
 import { LEGAL, TEXTS } from './i18n'
-import { LANGS } from './i18n/types'
+import type { Lang } from './i18n/types'
 import { CHOOSER_SCRIPT } from './pages/Chooser'
 import type { Route } from './routes'
-import { ROBOTS, SITE_URL } from './site'
+import { homeJsonLd, serializeJsonLd } from './seo/jsonLd'
+import { alternatesOf, canonicalOf, robotsOf } from './seo/pages'
+import { abs, SITE_NAME, THEME_COLOR } from './site'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+const meta = (attr: 'name' | 'property', key: string, value: string) => `<meta ${attr}="${key}" content="${esc(value)}">`
 
-/** <head> of a page: title, description, robots, alternates in other languages, social preview. */
+/** Open Graph locale of each language. */
+const LOCALE: Record<Lang, string> = { ru: 'ru_RU', en: 'en_US', es: 'es_ES' }
+/** Social preview: the home screen of the app (480×1041). */
+const IMAGE = { url: abs('/screens/home-dark.webp'), width: '480', height: '1041', type: 'image/webp' }
+
+/** <head> of a page: title, description, robots, canonical, language versions, social preview, structured data. */
 export function headFor(route: Route): { lang: string; head: string } {
+  const links = [
+    `<link rel="canonical" href="${abs(canonicalOf(route))}">`,
+    ...alternatesOf(route).map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${abs(a.path)}">`),
+  ]
+  if (route.kind === 'redirect') {
+    const to = route.to
+    const head = [`<title>${SITE_NAME}</title>`, meta('name', 'robots', robotsOf(route)), links[0],
+      `<meta http-equiv="refresh" content="0; url=${to}">`, `<script>location.replace(${JSON.stringify(to)}+location.hash)</script>`]
+    return { lang: to.slice(1, 3), head: head.join('') }
+  }
   if (route.kind === 'chooser') {
-    return { lang: 'ru', head: `<title>Monisto</title><meta name="robots" content="${ROBOTS}"><script>${CHOOSER_SCRIPT}</script>` }
+    const head = [`<title>${SITE_NAME}</title>`, meta('name', 'robots', robotsOf(route)), ...links, `<script>${CHOOSER_SCRIPT}</script>`]
+    return { lang: 'ru', head: head.join('') }
   }
   const { lang } = route
-  const base = route.kind === 'home' ? '/' : `/${route.kind}/`
-  const title = route.kind === 'home' ? TEXTS[lang].title : LEGAL[lang][`${route.kind}_title`]
-  const description = TEXTS[lang].description
-  const alternates = LANGS.map(({ code }) => `<link rel="alternate" hreflang="${code}" href="${SITE_URL.replace(/\/$/, '')}${base}${code}/">`).join('')
+  const t = TEXTS[lang]
+  const title = route.kind === 'home' ? t.title : LEGAL[lang][`${route.kind}_title`]
+  const description = t.description
   const head = [
     `<title>${esc(title)}</title>`,
-    `<meta name="description" content="${esc(description)}">`,
-    `<meta name="robots" content="${ROBOTS}">`,
-    `<meta name="theme-color" content="#101707">`,
-    `<meta property="og:title" content="${esc(title)}">`,
-    `<meta property="og:description" content="${esc(description)}">`,
-    `<meta property="og:image" content="${SITE_URL}screens/home-dark.webp">`,
-    alternates,
-  ].join('')
-  return { lang, head }
+    meta('name', 'description', description),
+    meta('name', 'robots', robotsOf(route)),
+    meta('name', 'theme-color', THEME_COLOR),
+    ...links,
+    meta('property', 'og:type', route.kind === 'home' ? 'website' : 'article'),
+    meta('property', 'og:site_name', SITE_NAME),
+    meta('property', 'og:url', abs(canonicalOf(route))),
+    meta('property', 'og:title', title),
+    meta('property', 'og:description', description),
+    meta('property', 'og:locale', LOCALE[lang]),
+    ...(Object.keys(LOCALE) as Lang[]).filter((l) => l !== lang).map((l) => meta('property', 'og:locale:alternate', LOCALE[l])),
+    meta('property', 'og:image', IMAGE.url),
+    meta('property', 'og:image:type', IMAGE.type),
+    meta('property', 'og:image:width', IMAGE.width),
+    meta('property', 'og:image:height', IMAGE.height),
+    meta('property', 'og:image:alt', t.hero.alt),
+    meta('name', 'twitter:card', 'summary'),
+    meta('name', 'twitter:title', title),
+    meta('name', 'twitter:description', description),
+    meta('name', 'twitter:image', IMAGE.url),
+    meta('name', 'twitter:image:alt', t.hero.alt),
+    ...(route.kind === 'home' ? [`<script type="application/ld+json">${serializeJsonLd(homeJsonLd(t, lang))}</script>`] : []),
+  ]
+  return { lang, head: head.join('') }
 }
