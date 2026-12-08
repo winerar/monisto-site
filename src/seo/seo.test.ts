@@ -41,7 +41,9 @@ describe('seo', () => {
     for (const p of ['og:type', 'og:url', 'og:title', 'og:description', 'og:site_name', 'og:image', 'og:image:alt'])
       expect(head).toContain(`property="${p}"`)
     expect(head).toContain('property="og:locale" content="es_ES"')
-    expect(head).toContain('name="twitter:card" content="summary"')
+    expect(head).toContain('name="twitter:card" content="summary_large_image"')
+    expect(head).toContain('property="og:image" content="https://monisto.app/og.png"')
+    expect(head).toContain('property="og:image:width" content="1200"')
     expect(head).toContain(`content="${LEGAL.es.privacy_title}"`)
   })
 
@@ -101,5 +103,16 @@ describe('accessibility and speed', () => {
     expect(head).toContain('<link rel="preload" as="image" href="/screens/home-dark.webp" fetchpriority="high">')
     expect(html).toContain('aria-label="Перейти к 1 из ')
     expect(html).not.toContain('role="tab"')
+  })
+})
+
+describe('convenience', () => {
+  it('phones get section chips in the header and a download bar; the checksum can be copied; screens open full size', () => {
+    const { html } = render('/ru/')
+    expect(html.match(/href="#install"/g)?.length).toBe(2)
+    expect(html).toContain('sticky-dl')
+    expect(html).toContain('Скопировать')
+    expect(html).toContain('aria-label="Открыть «Обзор» крупно"')
+    expect(html).toContain('class="lightbox')
   })
 })

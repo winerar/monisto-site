@@ -11,7 +11,8 @@
     "lint": "eslint --max-warnings=0 .",
     "test": "vitest run",
     "check": "npm run lint && npm test && npm run build && node --test scripts/tests/*.test.mjs",
-    "springs": "node scripts/springs.mjs"
+    "springs": "node scripts/springs.mjs",
+    "og": "node scripts/og.mjs"
   },
   "dependencies": {
     "preact": "^10.29.8",

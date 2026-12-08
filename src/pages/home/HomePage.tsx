@@ -7,6 +7,7 @@ import { Gallery } from './Gallery'
 import { Header } from './Header'
 import { Hero } from './Hero'
 import { Install } from './Install'
+import { StickyDownload } from './StickyDownload'
 import { Story } from './Story'
 
 export function HomePage({ lang }: { lang: Lang }) {
@@ -24,6 +25,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <Story t={t} />
       </main>
       <Footer t={t} lang={lang} />
+      <StickyDownload t={t} />
     </>
   )
 }

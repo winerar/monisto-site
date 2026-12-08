@@ -11,8 +11,8 @@ const meta = (attr: 'name' | 'property', key: string, value: string) => `<meta $
 
 /** Open Graph locale of each language. */
 const LOCALE: Record<Lang, string> = { ru: 'ru_RU', en: 'en_US', es: 'es_ES' }
-/** Social preview: the home screen of the app (480×1041). */
-const IMAGE = { url: abs('/screens/home-dark.webp'), width: '480', height: '1041', type: 'image/webp' }
+/** Social preview 1200×630 (public/og.png, `npm run og`: logo, kicker, headline and the home screen). */
+const IMAGE = { url: abs('/og.png'), width: '1200', height: '630', type: 'image/png' }
 
 /** <head> of a page: title, description, robots, canonical, language versions, social preview, structured data. */
 export function headFor(route: Route): { lang: string; head: string } {
@@ -52,7 +52,7 @@ export function headFor(route: Route): { lang: string; head: string } {
     meta('property', 'og:image:width', IMAGE.width),
     meta('property', 'og:image:height', IMAGE.height),
     meta('property', 'og:image:alt', t.hero.alt),
-    meta('name', 'twitter:card', 'summary'),
+    meta('name', 'twitter:card', 'summary_large_image'),
     meta('name', 'twitter:title', title),
     meta('name', 'twitter:description', description),
     meta('name', 'twitter:image', IMAGE.url),

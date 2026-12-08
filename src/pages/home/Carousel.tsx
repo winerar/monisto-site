@@ -40,12 +40,15 @@ export function Carousel({ items, label, prev, next, dot }: { items: ReactNode[]
   const onDown = (e: React.PointerEvent) => {
     start.current = { x: e.clientX, t: performance.now(), moved: false }
     setDrag(0)
-    e.currentTarget.setPointerCapture(e.pointerId)
   }
   const onMove = (e: React.PointerEvent) => {
     if (drag === null) return
     const dx = e.clientX - start.current.x
-    if (Math.abs(dx) > 4) start.current.moved = true
+    // Capture only once it is a drag: an early capture would steal the click from a card's button.
+    if (!start.current.moved && Math.abs(dx) > 4) {
+      start.current.moved = true
+      e.currentTarget.setPointerCapture(e.pointerId)
+    }
     // Past the ends the strip only gives a little, like an overscroll.
     const over = (index === 0 && dx > 0) || (index === last && dx < 0)
     setDrag(over ? dx / 3 : dx)

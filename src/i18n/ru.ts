@@ -14,6 +14,8 @@ export const ru: Texts = {
     meta: 'Версия {version} · Android 8+ · обновляется автоматически',
     sha: 'Контрольная сумма SHA-256',
     alt: 'Экран «Обзор» в приложении',
+    copy: 'Скопировать',
+    copied: 'Скопировано',
   },
   qr: { title: 'Открыли на компьютере?', text: 'Наведите на код камеру телефона, и страница откроется на нём.' },
   features: {
@@ -36,6 +38,8 @@ export const ru: Texts = {
     prev: 'Назад',
     next: 'Дальше',
     dot: 'Перейти к {n} из {total}',
+    open: 'Открыть «{name}» крупно',
+    close: 'Закрыть',
     items: [
       { screen: 'home', caption: 'Обзор' },
       { screen: 'entry', caption: 'Новая запись' },
