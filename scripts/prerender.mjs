@@ -29,7 +29,7 @@ await writeFile(dist('sitemap.xml'), ssr.sitemapXml())
 await writeFile(dist('site.webmanifest'), ssr.webManifest())
 await writeFile(dist('llms.txt'), ssr.llmsTxt())
 await mkdir(dist('qr'), { recursive: true })
-for (const lang of ['ru', 'en', 'es']) await writeFile(dist(`qr/${lang}.svg`), ssr.qrSvg(ssr.abs(`/${lang}/`)))
+for (const lang of ssr.HOME_LANGS) await writeFile(dist(`qr/${lang}.svg`), ssr.qrSvg(ssr.abs(`/${lang}/`)))
 
 await rm(join(root, 'dist-ssr'), { recursive: true })
 console.log(`prerendered ${ssr.ROUTES.length} pages`)

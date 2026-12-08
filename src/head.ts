@@ -20,6 +20,12 @@ export function headFor(route: Route): { lang: string; head: string } {
     `<link rel="canonical" href="${abs(canonicalOf(route))}">`,
     ...alternatesOf(route).map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${abs(a.path)}">`),
   ]
+  if (route.kind === 'redirect') {
+    const to = route.to
+    const head = [`<title>${SITE_NAME}</title>`, meta('name', 'robots', robotsOf(route)), links[0],
+      `<meta http-equiv="refresh" content="0; url=${to}">`, `<script>location.replace(${JSON.stringify(to)}+location.hash)</script>`]
+    return { lang: to.slice(1, 3), head: head.join('') }
+  }
   if (route.kind === 'chooser') {
     const head = [`<title>${SITE_NAME}</title>`, meta('name', 'robots', robotsOf(route)), ...links, `<script>${CHOOSER_SCRIPT}</script>`]
     return { lang: 'ru', head: head.join('') }

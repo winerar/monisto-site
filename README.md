@@ -15,6 +15,8 @@
 - Тексты — `src/i18n/{ru,en,es}.ts` (одна форма, тест следит); установка и политика — `install.json`, `legal.json`
   (перенесены из `co-shell/scripts/landing_texts.py` и `privacy_pages.py`).
 - Страницы — `src/routes.ts`: `/` (выбор языка), `/<lang>/`, `/privacy/<lang>/`, `/delete/<lang>/` — те же пути, что у старого лендинга.
+  Главная пока только на русском (`HOME_LANGS` в `src/site.ts`; экраны приложения русские): `/en/` и `/es/` ведут на `/ru/`,
+  тексты en/es остаются в `src/i18n/`. Политика и удаление — на всех трёх языках: на них ссылается приложение.
 - Экраны, иконки, шрифты — из приложения: в `co-shell` `scripts/site_screens.sh ../monisto-site` (экраны 480×1041 с суммами
   в USD, RUB, USDT, AMD → `public/screens/`; иконки по `src/icons/names.json` → `src/icons/app-icons.ts`; шрифты → `public/fonts/`).
 - SEO — `src/seo/`: canonical, hreflang (+ x-default → `/`), Open Graph, Twitter, JSON-LD (MobileApplication, FAQPage) в `<head>`

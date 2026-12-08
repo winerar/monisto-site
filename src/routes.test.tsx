@@ -16,14 +16,14 @@ describe('pages', () => {
       const { html, head, lang } = render(path)
       expect(html.length).toBeGreaterThan(50)
       expect(head).toContain('<meta name="robots" content="noindex, nofollow">')
-      if (path !== '/') expect(path).toContain(`/${lang}/`)
+      if (path !== '/' && path !== '/en/' && path !== '/es/') expect(path).toContain(`/${lang}/`)
     }
   })
 
   it('the home page links the APK and the policy', () => {
-    const { html } = render('/en/')
+    const { html } = render('/ru/')
     expect(html).toMatch(/href="https:\/\/github\.com\/[^"]+\.apk"/)
-    expect(html).toContain('href="/privacy/en/"')
-    expect(html).toContain('href="/delete/en/"')
+    expect(html).toContain('href="/privacy/ru/"')
+    expect(html).toContain('href="/delete/ru/"')
   })
 })

@@ -1,7 +1,7 @@
 import { LEGAL, TEXTS } from '../i18n'
 import { LANGS } from '../i18n/types'
 import { ROUTES } from '../routes'
-import { abs, INDEXED, SITE_NAME, THEME_COLOR } from '../site'
+import { abs, HOME_LANGS, INDEXED, SITE_NAME, THEME_COLOR } from '../site'
 import { alternatesOf, canonicalOf, isListed, pathOf } from './pages'
 
 /** robots.txt: every crawler may read every page (so it sees each page's robots tag); the sitemap once the site is open. */
@@ -22,7 +22,7 @@ export function sitemapXml(): string {
 export function webManifest(): string {
   const icon = (src: string, size: number, purpose: string) => ({ src, sizes: `${size}x${size}`, type: 'image/png', purpose })
   return JSON.stringify({
-    name: SITE_NAME, short_name: SITE_NAME, description: TEXTS.ru.description, lang: 'ru', start_url: '/', scope: '/',
+    name: SITE_NAME, short_name: SITE_NAME, description: TEXTS[HOME_LANGS[0]].description, lang: HOME_LANGS[0], start_url: '/', scope: '/',
     display: 'minimal-ui', theme_color: THEME_COLOR, background_color: THEME_COLOR,
     icons: [
       icon('/icons/icon-192.png', 192, 'any'), icon('/icons/icon-512.png', 512, 'any'),
@@ -34,8 +34,8 @@ export function webManifest(): string {
 
 /** llms.txt (llmstxt.org): what the site is about for AI assistants and search — all from the site's own texts. */
 export function llmsTxt(): string {
-  const t = TEXTS.en
-  const pages = LANGS.map(({ code, label }) => `- [${TEXTS[code].title}](${abs(pathOf('home', code))}): ${label}`)
+  const t = TEXTS[HOME_LANGS[0]]
+  const pages = LANGS.filter(({ code }) => HOME_LANGS.includes(code)).map(({ code, label }) => `- [${TEXTS[code].title}](${abs(pathOf('home', code))}): ${label}`)
   const legal = LANGS.flatMap(({ code }) => [
     `- [${LEGAL[code].privacy_title}](${abs(pathOf('privacy', code))})`,
     `- [${LEGAL[code].delete_title}](${abs(pathOf('delete', code))})`,

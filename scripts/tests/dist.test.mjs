@@ -10,9 +10,11 @@ const pages = ['ru', 'en', 'es'].flatMap((lang) => ['', 'privacy/', 'delete/'].m
 test('dist has every page, CNAME and .nojekyll', () => {
   for (const p of ['index.html', '404.html', 'CNAME', '.nojekyll'])
     assert.ok(existsSync(`dist/${p}`), p)
-  for (const { lang, file } of pages) {
+  for (const { lang, base, file } of pages) {
     const html = readFileSync(file, 'utf8')
-    assert.match(html, new RegExp(`<html lang="${lang}">`))
+    const home = base === '' && lang !== 'ru'
+    assert.match(html, new RegExp(`<html lang="${home ? 'ru' : lang}">`), file)
+    if (home) assert.match(html, /http-equiv="refresh" content="0; url=\/ru\/"/, file)
     assert.match(html, /noindex, nofollow/)
   }
   assert.equal(readFileSync('dist/CNAME', 'utf8').trim(), 'monisto.app')
@@ -20,7 +22,7 @@ test('dist has every page, CNAME and .nojekyll', () => {
 
 test('SEO files, icons and fonts are built', () => {
   for (const p of ['robots.txt', 'sitemap.xml', 'site.webmanifest', 'llms.txt', 'favicon.ico', 'icons/icon-192.png', 'icons/icon-512.png',
-    'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'fonts/onest.woff2', 'fonts/jetbrains_mono.woff2', 'qr/ru.svg', 'qr/en.svg', 'qr/es.svg'])
+    'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'fonts/onest.woff2', 'fonts/jetbrains_mono.woff2', 'qr/ru.svg'])
     assert.ok(existsSync(`dist/${p}`) && statSync(`dist/${p}`).size > 0, p)
   const html = readFileSync('dist/ru/index.html', 'utf8')
   for (const href of ['/favicon.ico', '/app-icon.svg', '/icons/apple-touch-icon.png', '/site.webmanifest', '/fonts/onest.woff2'])
@@ -30,7 +32,7 @@ test('SEO files, icons and fonts are built', () => {
 })
 
 test('legal pages and the chooser load no app script; home pages do', () => {
-  for (const { base, file } of pages) assert.equal(/<script type="module"/.test(readFileSync(file, 'utf8')), base === '', file)
+  for (const { lang, base, file } of pages) assert.equal(/<script type="module"/.test(readFileSync(file, 'utf8')), base === '' && lang === 'ru', file)
   assert.doesNotMatch(readFileSync('dist/index.html', 'utf8'), /<script type="module"/)
 })
 
