@@ -33,7 +33,6 @@
    },
    {
     "title": "Откройте приложение и войдите через Google.",
-    "hint": "Кода приглашения не нужно.",
     "dialog": null
    }
   ]
@@ -72,7 +71,6 @@
    },
    {
     "title": "Open the app and sign in with Google.",
-    "hint": "No invitation code needed.",
     "dialog": null
    }
   ]
@@ -111,7 +109,6 @@
    },
    {
     "title": "Abre la app e inicia sesión con Google.",
-    "hint": "No hace falta código de invitación.",
     "dialog": null
    }
   ]

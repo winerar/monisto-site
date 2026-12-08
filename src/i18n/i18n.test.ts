@@ -36,9 +36,9 @@ describe('texts', () => {
   })
 
   it('installing needs no invitation code: the last step is signing in with Google (owner, 2026-12-07)', () => {
-    const asks = /введите код|enter your invitation|introduce tu código/i
+    const asks = /код приглашения|кода приглашения|invitation code|código de invitación|введите код|introduce tu código/i
     for (const { code } of LANGS) {
-      for (const step of INSTALL[code]) expect(step.title, code).not.toMatch(asks)
+      for (const step of INSTALL[code]) expect(`${step.title} ${step.hint ?? ""}`, code).not.toMatch(asks)
       expect(INSTALL[code].at(-1)!.title, code).toMatch(/Google/)
     }
   })
