@@ -12,7 +12,9 @@
     "test": "vitest run",
     "check": "npm run lint && npm test && npm run build && node --test scripts/tests/*.test.mjs",
     "springs": "node scripts/springs.mjs",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "screens": "node scripts/screens.mjs",
+    "update": "npm run release && npm run og && npm run check"
   },
   "dependencies": {
     "preact": "^10.29.8",
@@ -32,6 +34,7 @@
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
+    "sharp": "^0.35.6",
     "subset-font": "^2.10.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",

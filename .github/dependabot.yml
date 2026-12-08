@@ -1,0 +1,14 @@
+# Weekly updates in one PR per ecosystem; the Checks workflow runs on each, merging stays with the owner.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      all: { patterns: ['*'] }
+    open-pull-requests-limit: 2
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      all: { patterns: ['*'] }

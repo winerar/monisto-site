@@ -10,7 +10,7 @@
 10. Каждый интерактивный элемент анимирован, и только пружинами приложения (`Motion.kt` → `npm run springs` → `src/springs.css`):
     нажатие — spatial-fast до глубины Tactile (0.90 / 0.93 / 0.97), отпускание — bouncy, движение — spatial, цвет и прозрачность — effects.
     Других длительностей и кривых нет (тест `springs.test.mjs`); `prefers-reduced-motion` выключает всё.
-5. Экраны, иконки и шрифты — только из приложения: `co-shell/scripts/site_screens.sh ../monisto-site` (экраны — все 480×1041,
+5. Экраны, иконки и шрифты — только из приложения: `co-shell/scripts/site_screens.sh ../monisto-site`; свои скриншоты — `npm run screens -- <файлы>` (экраны — все 480×1041,
    суммы в USD, RUB, USDT, AMD; иконки — векторы приложения по списку `src/icons/names.json` → `app-icons.ts`; шрифты Onest и JetBrains Mono).
    Логотип и иконки — иконка Monisto «М6» (`public/app-icon.svg`, полная версия во всех размерах; геометрия —
    `co-shell/scripts/agent/icon_1158.py`, владелец 2026-12-08). В приложении пока старая ракушка, и `site_assets.py` перепишет ею `app-icon.svg` — после него верните файл (`git checkout public/app-icon.svg`;
