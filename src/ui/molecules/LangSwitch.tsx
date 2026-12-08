@@ -1,4 +1,5 @@
-import { LANGS, type Lang } from '../i18n/types'
+import { LANGS, type Lang } from '../../i18n/types'
+import { Chip } from '../atoms/Chip'
 
 /**
  * Links to the same page in the other languages; `base` is the path before the language (`/` or `/privacy/`).
@@ -13,7 +14,7 @@ export function LangSwitch({ lang, base = '/', only }: { lang: Lang; base?: stri
         code === lang ? (
           <span key={code} className="rounded-full bg-lime px-2.5 py-1 font-semibold text-on-lime">{code.toUpperCase()}</span>
         ) : (
-          <a key={code} href={`${base}${code}/`} hrefLang={code} className="chip rounded-full px-2.5 py-1 text-muted">{code.toUpperCase()}</a>
+          <Chip key={code} href={`${base}${code}/`} hrefLang={code} className="px-2.5 py-1 text-muted">{code.toUpperCase()}</Chip>
         ),
       )}
     </nav>

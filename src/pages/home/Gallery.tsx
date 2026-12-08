@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { fill } from '../../i18n'
 import type { Texts } from '../../i18n/types'
-import { Section } from '../../ui/Section'
-import { Carousel } from './Carousel'
-import { Lightbox } from './Lightbox'
+import { Chip } from '../../ui/atoms/Chip'
+import { PhoneFrame, Screen } from '../../ui/molecules/PhoneFrame'
+import { Carousel } from '../../ui/organisms/Carousel'
+import { Lightbox } from '../../ui/organisms/Lightbox'
+import { Section } from '../../ui/organisms/Section'
 
 type Theme = 'light' | 'dark'
 
@@ -17,21 +19,20 @@ export function Gallery({ t }: { t: Texts }) {
       <div className="relative mb-6 inline-grid grid-cols-2 rounded-full border border-line bg-deep p-1">
         <span aria-hidden="true" className={`pill absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-lime ${theme === 'light' ? 'translate-x-full' : ''}`} />
         {options.map(([value, label]) => (
-          <button key={value} type="button" aria-pressed={theme === value} onClick={() => setTheme(value)}
-            className={`chip relative z-10 rounded-full px-5 py-1.5 text-sm font-medium ${theme === value ? 'text-on-lime' : 'text-muted'}`}>
+          <Chip key={value} pressed={theme === value} onClick={() => setTheme(value)}
+            className={`relative z-10 px-5 py-1.5 text-sm font-medium ${theme === value ? 'text-on-lime' : 'text-muted'}`}>
             {label}
-          </button>
+          </Chip>
         ))}
       </div>
       <Carousel label={t.gallery.h2} prev={t.gallery.prev} next={t.gallery.next} dot={t.gallery.dot} items={t.gallery.items.map((s) => (
         <>
-          <button type="button" onClick={() => setOpen(s)} aria-label={fill(t.gallery.open, { name: s.caption })}
-            className="phone relative block aspect-[480/1041] w-full cursor-zoom-in overflow-hidden rounded-[2.2rem] border-[6px] border-raised bg-raised">
+          <PhoneFrame onClick={() => setOpen(s)} label={fill(t.gallery.open, { name: s.caption })} className="relative block w-full cursor-zoom-in">
             {(['dark', 'light'] as Theme[]).map((th) => (
-              <img key={th} src={`/screens/${s.screen}-${th}.webp`} alt={th === theme ? s.caption : ''} loading="lazy" draggable={false}
-                className={`fade absolute inset-0 h-full w-full rounded-[1.8rem] object-cover object-top ${th === theme ? 'opacity-100' : 'opacity-0'}`} />
+              <Screen key={th} screen={s.screen} theme={th} alt={th === theme ? s.caption : ''}
+                className={`fade absolute inset-0 ${th === theme ? 'opacity-100' : 'opacity-0'}`} />
             ))}
-          </button>
+          </PhoneFrame>
           <p className="mt-3 text-center text-sm font-medium text-muted">{s.caption}</p>
         </>
       ))} />

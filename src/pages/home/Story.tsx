@@ -1,6 +1,6 @@
 import type { Texts } from '../../i18n/types'
-import { Reveal } from '../../ui/Reveal'
-import { Section } from '../../ui/Section'
+import { Reveal } from '../../ui/atoms/Reveal'
+import { Section } from '../../ui/organisms/Section'
 
 /** History and plans: a timeline; done steps are filled, the coming ones outlined. Steps appear one after another. */
 export function Story({ t }: { t: Texts }) {

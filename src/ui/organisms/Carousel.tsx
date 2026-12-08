@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Icon } from '../../icons/Icon'
 import { fill } from '../../i18n'
+import { IconButton } from '../atoms/IconButton'
 
 /**
  * A carousel on the app's springs: big side arrows (desktop), arrows and dots below, drag (mouse or finger),
@@ -78,10 +78,8 @@ export function Carousel({ items, label, prev, next, dot }: { items: ReactNode[]
   const arrow = (dir: -1 | 1) => {
     const off = dir < 0 ? index === 0 : index === last
     return (
-      <button type="button" onClick={() => go(index + dir)} disabled={off} aria-label={dir < 0 ? prev : next}
-        className={`chip fade absolute top-[42%] z-10 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-page/85 text-fg shadow-xl backdrop-blur hover:border-lime/60 hover:text-lime md:flex ${dir < 0 ? '-left-3' : '-right-3'} ${off ? 'pointer-events-none opacity-0' : 'opacity-100'}`}>
-        <Icon name={dir < 0 ? 'chevron_left' : 'chevron_right'} className="h-8 w-8" />
-      </button>
+      <IconButton icon={dir < 0 ? 'chevron_left' : 'chevron_right'} iconClassName="h-8 w-8" onClick={() => go(index + dir)} disabled={off} label={dir < 0 ? prev : next}
+        className={`fade absolute top-[42%] z-10 hidden h-14 w-14 -translate-y-1/2 border border-line bg-page/85 text-fg shadow-xl backdrop-blur hover:border-lime/60 hover:text-lime md:flex ${dir < 0 ? '-left-3' : '-right-3'} ${off ? 'pointer-events-none opacity-0' : 'opacity-100'}`} />
     )
   }
 
@@ -109,14 +107,10 @@ export function Carousel({ items, label, prev, next, dot }: { items: ReactNode[]
           ))}
         </div>
         <div className="flex gap-2">
-          <button type="button" onClick={() => go(index - 1)} disabled={index === 0} aria-label={prev}
-            className="chip flex h-11 w-11 items-center justify-center rounded-full border border-line text-fg disabled:pointer-events-none disabled:opacity-30">
-            <Icon name="chevron_left" />
-          </button>
-          <button type="button" onClick={() => go(index + 1)} disabled={index === last} aria-label={next}
-            className="chip flex h-11 w-11 items-center justify-center rounded-full border border-line text-fg disabled:pointer-events-none disabled:opacity-30">
-            <Icon name="chevron_right" />
-          </button>
+          {([-1, 1] as const).map((dir) => (
+            <IconButton key={dir} icon={dir < 0 ? 'chevron_left' : 'chevron_right'} onClick={() => go(index + dir)} disabled={dir < 0 ? index === 0 : index === last}
+              label={dir < 0 ? prev : next} className="flex h-11 w-11 border border-line text-fg disabled:pointer-events-none disabled:opacity-30" />
+          ))}
         </div>
       </div>
     </div>
