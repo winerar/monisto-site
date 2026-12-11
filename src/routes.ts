@@ -10,6 +10,8 @@ export type Route =
 /** Every page of the site and its path; the prerender writes `dist/<path>index.html`. Paths match the old landing. */
 export const ROUTES: { path: string; route: Route }[] = [
   { path: '/', route: { kind: 'chooser' } },
+  // Short address for links and QR codes (the app, Telegram, Co-Shell's «Переезд»): straight to the install steps (#1178).
+  { path: '/download/', route: { kind: 'redirect', to: `/${HOME_LANGS[0]}/#install` } },
   ...LANGS.flatMap(({ code }) => [
     {
       path: `/${code}/`,

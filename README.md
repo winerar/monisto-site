@@ -33,8 +33,10 @@
   Поисковикам сайт закрыт (`noindex`); открыть — `INDEXED = true` в `src/site.ts` (главные — в поиск, политика — нет).
 - Лёгкость: в браузере Preact вместо React (тот же код, алиас в `vite.config.ts`, только сборка); политика, удаление и `/` — без JS;
   `scripts/assets.mjs` делает из файлов приложения `favicon.ico`, PNG-иконки и шрифты WOFF2 (только нужные буквы, тест следит).
-- Версия и ссылка на APK — из релиза при сборке (`scripts/fetch-release.mjs`, переменная `RELEASES_REPO`;
-  по умолчанию `winerar/co-shell-releases`).
+- Версия и ссылка на APK — из релиза при сборке (`scripts/fetch-release.mjs` → `release-source.mjs`): сначала
+  `winerar/monisto-releases`, пока там нет релиза — `winerar/co-shell-releases`; переключится само (#1178).
+  Переменная `RELEASES_REPO` заменяет оба источника — не задавать без нужды.
+- `/download/` — короткий адрес для ссылок и QR: ведёт к шагам установки `/ru/#install`.
 
 ## Автоматически
 - Публикация: push в `main`, раз в сутки и по релизу приложения (ниже). Версия и APK берутся из релиза при каждой сборке.
@@ -53,4 +55,4 @@
 2. Porkbun, DNS `monisto.app`: A-записи `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`;
    `www` → CNAME `winerar.github.io`. MX (переадресацию почты) не трогать.
 3. **Settings → Pages → Custom domain: `monisto.app`** → дождаться проверки → **Enforce HTTPS**.
-4. Когда появится `monisto-releases`: Settings → Variables → `RELEASES_REPO` = `winerar/monisto-releases`.
+4. Переменную `RELEASES_REPO` не задавать: сайт сам перейдёт на `monisto-releases` с первым релизом Monisto (если задана — удалить).
