@@ -16,8 +16,13 @@ describe('pages', () => {
       const { html, head, lang } = render(path)
       expect(html.length).toBeGreaterThan(50)
       expect(head).toContain('<meta name="robots" content="noindex, nofollow">')
-      if (path !== '/' && path !== '/en/' && path !== '/es/') expect(path).toContain(`/${lang}/`)
+      if (!['/', '/en/', '/es/', '/download/'].includes(path)) expect(path).toContain(`/${lang}/`)
     }
+  })
+
+  it('/download/ leads to the install steps of the home page', () => {
+    expect(ROUTES.find((r) => r.path === '/download/')?.route).toEqual({ kind: 'redirect', to: '/ru/#install' })
+    expect(render('/download/').head).toContain('http-equiv="refresh" content="0; url=/ru/#install"')
   })
 
   it('the home page links the APK and the policy', () => {
