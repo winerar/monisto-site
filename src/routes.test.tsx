@@ -16,7 +16,7 @@ describe('pages', () => {
       const { html, head, lang } = render(path)
       expect(html.length).toBeGreaterThan(50)
       expect(head).toContain('<meta name="robots" content="noindex, nofollow">')
-      if (!['/', '/en/', '/es/', '/download/'].includes(path)) expect(path).toContain(`/${lang}/`)
+      if (!['/', '/es/', '/download/'].includes(path)) expect(path).toContain(`/${lang}/`)
     }
   })
 
