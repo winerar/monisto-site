@@ -14,16 +14,17 @@ describe('seo', () => {
       if (route.kind === 'redirect') continue
       const { head } = render(path)
       expect(head).toContain(`<link rel="canonical" href="https://monisto.app${path}">`)
-      const langs = route.kind === 'privacy' || route.kind === 'delete' ? ['ru', 'en', 'es'] : ['ru']
+      const langs = route.kind === 'privacy' || route.kind === 'delete' ? ['ru', 'en', 'es'] : ['ru', 'en']
       for (const l of [...langs, 'x-default']) expect(head).toMatch(new RegExp(`hreflang="${l}" href="https://monisto\\.app/`))
     }
     expect(render('/privacy/es/').head).toContain('hreflang="ru" href="https://monisto.app/privacy/ru/"')
     expect(render('/ru/').head).toContain('hreflang="x-default" href="https://monisto.app/"')
-    expect(render('/ru/').head).not.toContain('hreflang="en"')
+    expect(render('/ru/').head).toContain('hreflang="en" href="https://monisto.app/en/"')
+    expect(render('/ru/').head).not.toContain('hreflang="es"')
   })
 
-  it('home is Russian only for now: /en/ and /es/ send to /ru/, legal pages stay in every language (owner, 2026-12-08)', () => {
-    for (const p of ['/en/', '/es/']) {
+  it('home in Russian and English with the switcher; /es/ sends to /ru/, legal pages stay in every language (owner, 2026-12-11)', () => {
+    for (const p of ['/es/']) {
       const { head, html, scripts } = render(p)
       expect(head).toContain('<meta http-equiv="refresh" content="0; url=/ru/">')
       expect(head).toContain('<link rel="canonical" href="https://monisto.app/ru/">')
@@ -32,7 +33,12 @@ describe('seo', () => {
       expect(scripts).toBe(false)
     }
     expect(render('/privacy/en/').html).toContain('href="/privacy/es/"')
-    expect(render('/ru/').html).not.toMatch(/href="\/(en|es)\/"/)
+    expect(render('/ru/').html).toMatch(/aria-label="Language".*href="\/en\/" hreflang="en"/i)
+    expect(render('/en/').html).toMatch(/aria-label="Language".*href="\/ru\/" hreflang="ru"/i)
+    expect(render('/ru/').html).not.toContain('href="/es/"')
+    expect(render('/en/').lang).toBe('en')
+    expect(render('/en/').html).toContain(TEXTS.en.hero.h1)
+    expect(render('/').head).toContain(`["ru","en"]`)
     expect(render('/').head).toContain(`'ru';location.replace`)
   })
 
@@ -76,8 +82,8 @@ describe('seo', () => {
 
   it('the sitemap lists the home pages and the chooser, not legal pages', () => {
     const xml = sitemapXml()
-    for (const p of ['/', '/ru/']) expect(xml).toContain(`<loc>https://monisto.app${p}</loc>`)
-    expect(xml).not.toContain('<loc>https://monisto.app/en/')
+    for (const p of ['/', '/ru/', '/en/']) expect(xml).toContain(`<loc>https://monisto.app${p}</loc>`)
+    expect(xml).not.toContain('<loc>https://monisto.app/es/')
     expect(xml).not.toContain('<loc>https://monisto.app/privacy/')
   })
 
@@ -90,8 +96,8 @@ describe('seo', () => {
   })
 
   it('only the home pages load the app script', () => {
-    expect(render('/ru/').scripts).toBe(true)
-    for (const p of ['/', '/en/', '/privacy/ru/', '/delete/en/']) expect(render(p).scripts).toBe(false)
+    for (const p of ['/ru/', '/en/']) expect(render(p).scripts).toBe(true)
+    for (const p of ['/', '/es/', '/privacy/ru/', '/delete/en/']) expect(render(p).scripts).toBe(false)
   })
 })
 

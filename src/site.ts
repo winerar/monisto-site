@@ -16,8 +16,8 @@ export const INDEXED = false
 export const abs = (path: string) => SITE_URL.replace(/\/$/, '') + path
 
 /**
- * Languages of the home page. Only Russian for now (owner, 2026-12-08): the app screens are in Russian. The English and
- * Spanish texts stay in src/i18n; /en/ and /es/ send visitors to /ru/. Add a language back here when its screens exist.
- * Privacy and data deletion stay in every language: the app links to them (/privacy/<lang>/, /delete/<lang>/).
+ * Languages of the home page: Russian and English with the switcher in the header (owner, 2026-12-11). Spanish texts stay
+ * in src/i18n; /es/ sends visitors to /ru/. Privacy and data deletion stay in every language: the app links to them
+ * (/privacy/<lang>/, /delete/<lang>/).
  */
-export const HOME_LANGS: Lang[] = ['ru']
+export const HOME_LANGS: Lang[] = ['ru', 'en']

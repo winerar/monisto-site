@@ -24,8 +24,8 @@
   - `src/templates` — LandingTemplate (главная), DocumentTemplate (политика, удаление);
   - `src/pages` — разделы главной (`home/`), `legal/`, `Chooser`. Иконки приложения — `src/icons/Icon.tsx`.
 - Страницы — `src/routes.ts`: `/` (выбор языка), `/<lang>/`, `/privacy/<lang>/`, `/delete/<lang>/` — те же пути, что у старого лендинга.
-  Главная пока только на русском (`HOME_LANGS` в `src/site.ts`; экраны приложения русские): `/en/` и `/es/` ведут на `/ru/`,
-  тексты en/es остаются в `src/i18n/`. Политика и удаление — на всех трёх языках: на них ссылается приложение.
+  Главная — на русском и английском, с переключателем языка в шапке (`HOME_LANGS` в `src/site.ts`, владелец 2026-12-11);
+  `/es/` ведёт на `/ru/`, испанские тексты остаются в `src/i18n/`. Политика и удаление — на всех трёх языках: на них ссылается приложение.
 - Экраны, иконки, шрифты — из приложения: в `co-shell` `scripts/site_screens.sh ../monisto-site` (экраны 480×1041 с суммами
   в USD, RUB, USDT, AMD → `public/screens/`; иконки по `src/icons/names.json` → `src/icons/app-icons.ts`; шрифты → `public/fonts/`).
 - SEO — `src/seo/`: canonical, hreflang (+ x-default → `/`), Open Graph, Twitter, JSON-LD (MobileApplication, FAQPage) в `<head>`

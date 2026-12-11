@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { FONT_RANGES } from '../assets.mjs'
 
+const HOMES = ['ru', 'en'] // HOME_LANGS in src/site.ts; /es/ sends to /ru/
 const pages = ['ru', 'en', 'es'].flatMap((lang) => ['', 'privacy/', 'delete/'].map((base) => ({ lang, base, file: `dist/${base}${lang}/index.html` })))
 
 test('dist has every page, CNAME and .nojekyll', () => {
@@ -12,7 +13,7 @@ test('dist has every page, CNAME and .nojekyll', () => {
     assert.ok(existsSync(`dist/${p}`), p)
   for (const { lang, base, file } of pages) {
     const html = readFileSync(file, 'utf8')
-    const home = base === '' && lang !== 'ru'
+    const home = base === '' && !HOMES.includes(lang)
     assert.match(html, new RegExp(`<html lang="${home ? 'ru' : lang}">`), file)
     if (home) assert.match(html, /http-equiv="refresh" content="0; url=\/ru\/"/, file)
     assert.match(html, /noindex, nofollow/)
@@ -22,7 +23,7 @@ test('dist has every page, CNAME and .nojekyll', () => {
 
 test('SEO files, icons and fonts are built', () => {
   for (const p of ['robots.txt', 'sitemap.xml', 'site.webmanifest', 'llms.txt', 'favicon.ico', 'icons/icon-192.png', 'icons/icon-512.png',
-    'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'fonts/onest.woff2', 'fonts/jetbrains_mono.woff2', 'qr/ru.svg'])
+    'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'fonts/onest.woff2', 'fonts/jetbrains_mono.woff2', 'qr/ru.svg', 'qr/en.svg'])
     assert.ok(existsSync(`dist/${p}`) && statSync(`dist/${p}`).size > 0, p)
   const html = readFileSync('dist/ru/index.html', 'utf8')
   for (const href of ['/favicon.ico', '/app-icon.svg', '/icons/apple-touch-icon.png', '/site.webmanifest', '/fonts/onest.woff2'])
@@ -32,7 +33,7 @@ test('SEO files, icons and fonts are built', () => {
 })
 
 test('legal pages and the chooser load no app script; home pages do', () => {
-  for (const { lang, base, file } of pages) assert.equal(/<script type="module"/.test(readFileSync(file, 'utf8')), base === '' && lang === 'ru', file)
+  for (const { lang, base, file } of pages) assert.equal(/<script type="module"/.test(readFileSync(file, 'utf8')), base === '' && HOMES.includes(lang), file)
   assert.doesNotMatch(readFileSync('dist/index.html', 'utf8'), /<script type="module"/)
 })
 
