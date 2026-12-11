@@ -20,7 +20,7 @@
    },
    {
     "kind": "p",
-    "value": "Если вы включили «Семью», общие записи хранятся в Google Firestore, и видят их только участники вашей семьи. Входите вы через аккаунт Google; мы храним только его идентификатор и ваше имя в семье."
+    "value": "Если вы включили «Семью», общие записи хранятся в Google Firestore, и видят их только участники вашей семьи. Входите вы через аккаунт Google; в облаке семьи хранятся его идентификатор, ваше имя и адрес почты — по нему вас приглашают в семью и узнают другие участники."
    },
    {
     "kind": "h2",
@@ -30,10 +30,26 @@
     "kind": "ul",
     "value": [
      "Курсы валют: приложение скачивает общедоступные курсы; ваши записи и суммы туда не уходят.",
-     "Отзыв: то, что вы написали сами, файлы, которые вы приложили (например, образец чека), версия приложения, модель телефона, случайный номер установки и статус синхронизации. Записи и суммы не прикладываются.",
+     "Отзыв: то, что вы написали сами, файлы, которые вы приложили (например, образец чека), и технические сведения: версия приложения, модель телефона, язык, случайный номер установки, состояние синхронизации и журнал последнего сбоя, если приложение падало. Записи и суммы не прикладываются.",
      "Код приглашения (закрытое тестирование): код и случайный номер установки сохраняются в нашей базе, чтобы знать, на скольких телефонах он используется. Иногда приложение проверяет, действует ли код.",
      "Обновления: приложение проверяет, вышла ли новая версия, и скачивает её с GitHub."
     ]
+   },
+   {
+    "kind": "h2",
+    "value": "Кто помогает нам хранить данные"
+   },
+   {
+    "kind": "p",
+    "value": "Облако семьи, вход и отзывы хранит Google (Firebase). Отзывы мы разбираем в закрытом списке задач на GitHub. Они хранят данные по нашему поручению; больше мы данные никому не передаём."
+   },
+   {
+    "kind": "h2",
+    "value": "Сколько храним"
+   },
+   {
+    "kind": "p",
+    "value": "Данные семьи — пока есть семья и ваш аккаунт. Отзывы и приложенные файлы — один год, потом они удаляются сами."
    },
    {
     "kind": "h2",
@@ -57,7 +73,7 @@
    },
    {
     "kind": "p",
-    "value": "Свои данные можно удалить в любой момент. Как это сделать, написано на странице «Удалить данные»."
+    "value": "Свои данные можно удалить в любой момент — в приложении или письмом на support@monisto.app. Как это сделать, написано на странице «Удалить данные»."
    }
   ],
   "delete": [
@@ -71,22 +87,31 @@
    },
    {
     "kind": "h2",
-    "value": "Облако семьи"
+    "value": "Облако семьи и аккаунт"
    },
    {
     "kind": "ul",
     "value": [
      "«Ещё → Семья → Выйти из семьи»: вы перестанете видеть общие данные, на телефоне они останутся.",
-     "«Ещё → Семья → Удалить семью» (для владельца семьи): общие данные удалятся из облака у всех участников."
+     "«Ещё → Семья → Удалить семью» (для владельца семьи): общие данные удалятся из облака у всех участников.",
+     "«Ещё → Семья → Удалить аккаунт»: из облака сразу удалятся ваш аккаунт, имя и почта, а если семью создали вы — и вся семья с общими данными. Данные на телефоне останутся."
     ]
    },
    {
     "kind": "h2",
-    "value": "Не получается удалить"
+    "value": "Без приложения"
    },
    {
     "kind": "p",
-    "value": "Напишите нам из приложения: «Ещё → Отзыв». Укажите, что удалить, — мы ответим и удалим."
+    "value": "Напишите на support@monisto.app с адреса, которым входите в приложение, или из приложения: «Ещё → Отзыв». Укажите, что удалить: аккаунт и данные семьи, отзывы или всё сразу. Удалим в течение 30 дней и ответим."
+   },
+   {
+    "kind": "h2",
+    "value": "Что ещё удаляется"
+   },
+   {
+    "kind": "p",
+    "value": "Отзывы и приложенные файлы удаляем по такому же запросу, а без запроса — через год после отправки."
    }
   ]
  },
@@ -111,7 +136,7 @@
    },
    {
     "kind": "p",
-    "value": "If you turn on “Family”, shared entries are stored in Google Firestore, and only the members of your family can see them. You sign in with your Google account; we keep only its identifier and your name in the family."
+    "value": "If you turn on “Family”, shared entries are stored in Google Firestore, and only the members of your family can see them. You sign in with your Google account; the family cloud keeps its identifier, your name and your email address — it is how you are invited and how other members recognise you."
    },
    {
     "kind": "h2",
@@ -121,10 +146,26 @@
     "kind": "ul",
     "value": [
      "Exchange rates: the app downloads public rates; your entries and amounts are not sent.",
-     "Feedback: what you wrote, files you attached yourself (for example, a receipt sample), the app version, the phone model, a random installation number and the sync status. Entries and amounts are not attached.",
+     "Feedback: what you wrote, files you attached yourself (for example, a receipt sample) and technical details: the app version, the phone model, the language, a random installation number, the sync status and the log of the last crash, if the app crashed. Entries and amounts are not attached.",
      "Invitation code (closed test): the code and a random installation number are stored in our database to know how many phones use it. Now and then the app checks whether the code is still valid.",
      "Updates: the app checks whether a new version is out and downloads it from GitHub."
     ]
+   },
+   {
+    "kind": "h2",
+    "value": "Who helps us store data"
+   },
+   {
+    "kind": "p",
+    "value": "Google (Firebase) stores the family cloud, sign-in and feedback. We go through feedback in a private task list on GitHub. They keep the data on our behalf; we share it with no one else."
+   },
+   {
+    "kind": "h2",
+    "value": "How long we keep it"
+   },
+   {
+    "kind": "p",
+    "value": "Family data — as long as the family and your account exist. Feedback and attached files — one year, then they are deleted automatically."
    },
    {
     "kind": "h2",
@@ -148,7 +189,7 @@
    },
    {
     "kind": "p",
-    "value": "You can delete your data at any time. The “Delete data” page shows how."
+    "value": "You can delete your data at any time — in the app or by email to support@monisto.app. The “Delete data” page shows how."
    }
   ],
   "delete": [
@@ -162,22 +203,31 @@
    },
    {
     "kind": "h2",
-    "value": "Family cloud"
+    "value": "Family cloud and account"
    },
    {
     "kind": "ul",
     "value": [
      "“More → Family → Leave family”: you stop seeing shared data; it stays on your phone.",
-     "“More → Family → Delete family” (family owner): shared data is removed from the cloud for every member."
+     "“More → Family → Delete family” (family owner): shared data is removed from the cloud for every member.",
+     "“More → Family → Delete account”: your account, name and email are removed from the cloud at once, and if you created the family, the whole family with its shared data too. Data on the phone stays."
     ]
    },
    {
     "kind": "h2",
-    "value": "Can’t delete it?"
+    "value": "Without the app"
    },
    {
     "kind": "p",
-    "value": "Write to us from the app: “More → Feedback”. Tell us what to delete, and we’ll reply and delete it."
+    "value": "Email support@monisto.app from the address you sign in with, or write from the app: “More → Feedback”. Tell us what to delete: the account and family data, feedback, or everything. We’ll delete it within 30 days and reply."
+   },
+   {
+    "kind": "h2",
+    "value": "What else is deleted"
+   },
+   {
+    "kind": "p",
+    "value": "We delete feedback and attached files on the same request, and without one — a year after it was sent."
    }
   ]
  },
@@ -202,7 +252,7 @@
    },
    {
     "kind": "p",
-    "value": "Si activas «Familia», los movimientos compartidos se guardan en Google Firestore y solo los ven los miembros de tu familia. Entras con tu cuenta de Google; guardamos solo su identificador y tu nombre en la familia."
+    "value": "Si activas «Familia», los movimientos compartidos se guardan en Google Firestore y solo los ven los miembros de tu familia. Entras con tu cuenta de Google; la nube de la familia guarda su identificador, tu nombre y tu correo: con él te invitan y te reconocen los demás miembros."
    },
    {
     "kind": "h2",
@@ -212,10 +262,26 @@
     "kind": "ul",
     "value": [
      "Tipos de cambio: la app descarga tipos públicos; tus movimientos e importes no se envían.",
-     "Comentarios: lo que escribes, los archivos que adjuntas tú (por ejemplo, un ticket de muestra), la versión de la app, el modelo del teléfono, un número de instalación aleatorio y el estado de la sincronización. No se adjuntan movimientos ni importes.",
+     "Comentarios: lo que escribes, los archivos que adjuntas tú (por ejemplo, un ticket de muestra) y datos técnicos: la versión de la app, el modelo del teléfono, el idioma, un número de instalación aleatorio, el estado de la sincronización y el registro del último fallo, si la app se cerró por error. No se adjuntan movimientos ni importes.",
      "Código de invitación (prueba cerrada): el código y un número de instalación aleatorio se guardan en nuestra base de datos para saber en cuántos teléfonos se usa. De vez en cuando la app comprueba si el código sigue valiendo.",
      "Actualizaciones: la app comprueba si hay una versión nueva y la descarga de GitHub."
     ]
+   },
+   {
+    "kind": "h2",
+    "value": "Quién nos ayuda a guardar los datos"
+   },
+   {
+    "kind": "p",
+    "value": "Google (Firebase) guarda la nube de la familia, el inicio de sesión y los comentarios. Revisamos los comentarios en una lista de tareas privada en GitHub. Guardan los datos por encargo nuestro; no los compartimos con nadie más."
+   },
+   {
+    "kind": "h2",
+    "value": "Cuánto tiempo los guardamos"
+   },
+   {
+    "kind": "p",
+    "value": "Los datos de la familia, mientras existan la familia y tu cuenta. Los comentarios y los archivos adjuntos, un año; después se borran solos."
    },
    {
     "kind": "h2",
@@ -239,7 +305,7 @@
    },
    {
     "kind": "p",
-    "value": "Puedes eliminar tus datos en cualquier momento. La página «Eliminar datos» explica cómo."
+    "value": "Puedes eliminar tus datos en cualquier momento, en la app o escribiendo a support@monisto.app. La página «Eliminar datos» explica cómo."
    }
   ],
   "delete": [
@@ -253,22 +319,31 @@
    },
    {
     "kind": "h2",
-    "value": "Nube de la familia"
+    "value": "Nube de la familia y cuenta"
    },
    {
     "kind": "ul",
     "value": [
      "«Más → Familia → Salir de la familia»: dejas de ver los datos compartidos; siguen en tu teléfono.",
-     "«Más → Familia → Eliminar la familia» (quien la creó): los datos compartidos se borran de la nube para todos."
+     "«Más → Familia → Eliminar familia» (quien la creó): los datos compartidos se borran de la nube para todos.",
+     "«Más → Familia → Eliminar cuenta»: tu cuenta, tu nombre y tu correo se borran de la nube al instante y, si creaste la familia, también toda la familia con sus datos compartidos. Los datos del teléfono se quedan."
     ]
    },
    {
     "kind": "h2",
-    "value": "¿No puedes eliminarlos?"
+    "value": "Sin la app"
    },
    {
     "kind": "p",
-    "value": "Escríbenos desde la app: «Más → Opinión». Dinos qué datos borrar: te responderemos y los eliminaremos."
+    "value": "Escribe a support@monisto.app desde el correo con el que entras en la app, o desde la app: «Más → Opinión». Dinos qué borrar: la cuenta y los datos de la familia, los comentarios o todo. Lo eliminaremos en un plazo de 30 días y te responderemos."
+   },
+   {
+    "kind": "h2",
+    "value": "Qué más se borra"
+   },
+   {
+    "kind": "p",
+    "value": "Los comentarios y los archivos adjuntos se borran con la misma solicitud y, sin ella, un año después de enviarlos."
    }
   ]
  }
