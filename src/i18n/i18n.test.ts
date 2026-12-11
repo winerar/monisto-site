@@ -25,6 +25,18 @@ describe('texts', () => {
     }
   })
 
+  it('legal pages meet Google Play: deletion by email within 30 days, processors named (co-shell #1270)', () => {
+    const text = (blocks: { value: string | string[] }[]) => blocks.flatMap((b) => b.value).join(' ')
+    for (const { code } of LANGS) {
+      const del = text(LEGAL[code].delete)
+      const privacy = text(LEGAL[code].privacy)
+      expect(del).toContain('support@monisto.app')
+      expect(del).toContain('30')
+      expect(privacy).toContain('support@monisto.app')
+      expect(privacy).toMatch(/Firebase[\s\S]*GitHub/)
+    }
+  })
+
   it('the site is about Monisto only: no old name, no iPhone (owner 2026-12-07)', () => {
     const all = JSON.stringify([TEXTS, LEGAL, INSTALL])
     expect(all).not.toMatch(/Co-Shell|iPhone/)
