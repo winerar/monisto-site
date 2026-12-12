@@ -26,8 +26,8 @@
 - Страницы — `src/routes.ts`: `/` (выбор языка), `/<lang>/`, `/privacy/<lang>/`, `/delete/<lang>/` — те же пути, что у старого лендинга.
   Главная — на русском и английском, с переключателем языка в шапке (`HOME_LANGS` в `src/site.ts`, владелец 2026-12-11);
   `/es/` ведёт на `/ru/`, испанские тексты остаются в `src/i18n/`. Политика и удаление — на всех трёх языках: на них ссылается приложение.
-- Экраны, иконки, шрифты — из приложения: в `co-shell` `scripts/site_screens.sh ../monisto-site` (экраны 480×1041 с суммами
-  в USD, RUB, USDT, AMD → `public/screens/`; иконки по `src/icons/names.json` → `src/icons/app-icons.ts`; шрифты → `public/fonts/`).
+- Экраны, иконки, шрифты — из приложения: в `co-shell` `scripts/site_screens.sh ../monisto-site` (экраны 480×1041
+  на английском для всех языков, с вымышленными и исчезнувшими валютами, именами и местами → `public/screens/`; иконки по `src/icons/names.json` → `src/icons/app-icons.ts`; шрифты → `public/fonts/`).
 - SEO — `src/seo/`: canonical, hreflang (+ x-default → `/`), Open Graph, Twitter, JSON-LD (MobileApplication, FAQPage) в `<head>`
   (`src/head.ts`); при сборке — `robots.txt`, `sitemap.xml`, `site.webmanifest`, `llms.txt`, QR-коды `qr/<lang>.svg`.
   Поисковикам сайт закрыт (`noindex`); открыть — `INDEXED = true` в `src/site.ts` (главные — в поиск, политика — нет).
