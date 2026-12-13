@@ -1,5 +1,5 @@
 import type { Lang, Texts } from '../i18n/types'
-import { RELEASE } from '../release/release'
+import { APK_URL, RELEASE, RELEASED } from '../release/release'
 import { abs, HOME_LANGS, SITE_NAME } from '../site'
 import { pathOf } from './pages'
 
@@ -21,7 +21,8 @@ export function homeJsonLd(t: Texts, lang: Lang) {
       {
         '@type': 'MobileApplication', '@id': `${abs('/')}#app`, name: SITE_NAME, description: t.description, url,
         operatingSystem: 'Android 8.0+', applicationCategory: 'FinanceApplication',
-        softwareVersion: RELEASE.versionName, downloadUrl: RELEASE.apk, fileSize: `${Math.round(RELEASE.size / 1_000_000)}MB`,
+        downloadUrl: APK_URL,
+        ...(RELEASED && { softwareVersion: RELEASE.versionName, fileSize: `${Math.round(RELEASE.size / 1_000_000)}MB` }),
         image: abs('/app-icon.svg'),
         screenshot: t.gallery.items.map((s) => abs(`/screens/${s.screen}-dark.webp`)),
         offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },

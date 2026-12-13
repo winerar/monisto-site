@@ -33,9 +33,10 @@
   Поисковикам сайт закрыт (`noindex`); открыть — `INDEXED = true` в `src/site.ts` (главные — в поиск, политика — нет).
 - Лёгкость: в браузере Preact вместо React (тот же код, алиас в `vite.config.ts`, только сборка); политика, удаление и `/` — без JS;
   `scripts/assets.mjs` делает из файлов приложения `favicon.ico`, PNG-иконки и шрифты WOFF2 (только нужные буквы, тест следит).
-- Версия и ссылка на APK — из релиза при сборке (`scripts/fetch-release.mjs` → `release-source.mjs`): сначала
-  `winerar/monisto-releases`, пока там нет релиза — `winerar/co-shell-releases`; переключится само (#1178).
-  Переменная `RELEASES_REPO` заменяет оба источника — не задавать без нужды.
+- «Скачать» всегда ведёт на `https://github.com/winerar/monisto-releases/releases/latest/download/monisto.apk`
+  (`APK_URL` в `src/release/release.ts`, владелец 2026-12-13). Версия, размер, SHA-256 и «Что нового» — из `version.json`
+  последнего релиза `winerar/monisto-releases` при сборке (`scripts/fetch-release.mjs` → `release-source.mjs`); пока релиза нет,
+  `release.json` пустой и рядом с кнопкой их нет (`RELEASED`). Переменная `RELEASES_REPO` заменяет источник — не задавать без нужды.
 - `/download/` — короткий адрес для ссылок и QR: ведёт к шагам установки `/ru/#install`.
 
 ## Автоматически

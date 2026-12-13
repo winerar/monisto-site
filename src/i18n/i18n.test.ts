@@ -37,9 +37,27 @@ describe('texts', () => {
     }
   })
 
-  it('the site is about Monisto only: no old name, no iPhone (owner 2026-12-07)', () => {
-    const all = JSON.stringify([TEXTS, LEGAL, INSTALL])
-    expect(all).not.toMatch(/Co-Shell|iPhone/)
+  it('the site is about Monisto only: no iPhone; the old name only in «Moving from Co-Shell?» (owner 2026-12-07, 2026-12-13)', () => {
+    const withoutMove = Object.values(TEXTS).map((t) => ({ ...t, install: { ...t.install, moveTitle: '', moveText: '' } }))
+    expect(JSON.stringify([withoutMove, LEGAL, INSTALL])).not.toMatch(/Co-Shell|iPhone/)
+    for (const { code } of LANGS) expect(TEXTS[code].install.moveTitle, code).toMatch(/Co-Shell/)
+  })
+
+  it('the install steps and the safety answer do not mention Google Play: the APK comes from the site (owner, 2026-12-13)', () => {
+    for (const { code } of LANGS) {
+      expect(JSON.stringify(INSTALL[code]), code).not.toMatch(/Google Play/)
+      expect(JSON.stringify(TEXTS[code].faq.items[1]), code).not.toMatch(/Google Play/)
+    }
+  })
+
+  it('the privacy policy says what the app does: Drive only drive.file, reminders on the phone, no third-party ads or analytics (owner, 2026-12-13)', () => {
+    const text = (blocks: { value: string | string[] }[]) => blocks.flatMap((b) => b.value).join(' ')
+    for (const { code } of LANGS) {
+      const privacy = text(LEGAL[code].privacy)
+      for (const word of ['Firebase Authentication', 'Firestore', 'drive.file', 'Android']) expect(privacy, code).toContain(word)
+    }
+    expect(text(LEGAL.ru.privacy)).toMatch(/нет рекламы и нет аналитики сторонних сервисов/)
+    expect(text(LEGAL.en.privacy)).toMatch(/no ads and no third-party analytics/)
   })
 
   it('the app is for any family, not only for two (owner 2026-12-07)', () => {

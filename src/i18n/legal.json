@@ -12,15 +12,31 @@
    },
    {
     "kind": "p",
-    "value": "Записи, счета, категории и бюджеты хранятся на вашем телефоне. Приложение работает без интернета и не требует учётной записи."
+    "value": "Записи, счета, категории и бюджеты хранятся на вашем телефоне. Без входа приложение целиком работает на телефоне, даже без интернета, — учётная запись не нужна."
    },
    {
     "kind": "h2",
-    "value": "Облако семьи (необязательно)"
+    "value": "Вход и облако семьи (необязательно)"
    },
    {
     "kind": "p",
-    "value": "Если вы включили «Семью», общие записи хранятся в Google Firestore, и видят их только участники вашей семьи. Входите вы через аккаунт Google; в облаке семьи хранятся его идентификатор, ваше имя и адрес почты — по нему вас приглашают в семью и узнают другие участники."
+    "value": "Входить через аккаунт Google (Firebase Authentication) нужно, только чтобы вести бюджет вместе с семьёй и обмениваться записями между телефонами. Общие записи хранятся в Google Firestore, и видят их только участники вашей семьи. В облаке семьи хранятся идентификатор аккаунта, ваше имя и адрес почты — по нему вас приглашают в семью и узнают другие участники."
+   },
+   {
+    "kind": "h2",
+    "value": "Резервные копии"
+   },
+   {
+    "kind": "p",
+    "value": "Автокопии сохраняются туда, куда вы выберете: в папку на телефоне или в свою папку на вашем Google Диске. Разрешение на Диск приложение спросит, когда вы его выберете, и получит доступ только к файлам, которые создало само (drive.file): остальные файлы на Диске ему не видны. Копии на Диске лежат в вашем аккаунте, у нас их нет."
+   },
+   {
+    "kind": "h2",
+    "value": "Уведомления и работа в фоне"
+   },
+   {
+    "kind": "p",
+    "value": "Напоминания и уведомления создаются на самом телефоне, на сервер ничего не уходит. Чтобы напоминания приходили вовремя, приложение может попросить снять для него ограничение батареи — это системное окно Android."
    },
    {
     "kind": "h2",
@@ -57,7 +73,7 @@
    },
    {
     "kind": "p",
-    "value": "Не показываем рекламу, не продаём и не передаём данные третьим лицам, не собираем аналитику о ваших тратах."
+    "value": "В приложении нет рекламы и нет аналитики сторонних сервисов. Мы не продаём и не передаём ваши данные третьим лицам и не собираем сведения о ваших тратах."
    },
    {
     "kind": "h2",
@@ -83,7 +99,7 @@
    },
    {
     "kind": "p",
-    "value": "Удалите приложение — данные на телефоне исчезнут. Или нажмите «Стереть все данные» в разделе «Ещё → Резервная копия»."
+    "value": "Удалите приложение — данные на телефоне исчезнут. Или нажмите «Ещё → Данные → Стереть все данные»."
    },
    {
     "kind": "h2",
@@ -99,11 +115,19 @@
    },
    {
     "kind": "h2",
+    "value": "Копии на Google Диске"
+   },
+   {
+    "kind": "p",
+    "value": "Они в вашем аккаунте, в папке, которую создало приложение: удалите её в Google Диске. Доступ приложения к Диску можно отозвать в настройках аккаунта Google."
+   },
+   {
+    "kind": "h2",
     "value": "Без приложения"
    },
    {
     "kind": "p",
-    "value": "Напишите на support@monisto.app с адреса, которым входите в приложение, или из приложения: «Ещё → Отзыв». Укажите, что удалить: аккаунт и данные семьи, отзывы или всё сразу. Удалим в течение 30 дней и ответим."
+    "value": "Напишите на support@monisto.app с адреса, которым входите в приложение, или из приложения: «Ещё → Обратная связь». Укажите, что удалить: аккаунт и данные семьи, отзывы или всё сразу. Удалим в течение 30 дней и ответим."
    },
    {
     "kind": "h2",
@@ -128,15 +152,31 @@
    },
    {
     "kind": "p",
-    "value": "Entries, accounts, categories and budgets are stored on your phone. The app works offline and needs no account."
+    "value": "Entries, accounts, categories and budgets are stored on your phone. Without signing in, the app works fully on the phone, even offline — no account needed."
    },
    {
     "kind": "h2",
-    "value": "Family cloud (optional)"
+    "value": "Sign-in and family cloud (optional)"
    },
    {
     "kind": "p",
-    "value": "If you turn on “Family”, shared entries are stored in Google Firestore, and only the members of your family can see them. You sign in with your Google account; the family cloud keeps its identifier, your name and your email address — it is how you are invited and how other members recognise you."
+    "value": "Signing in with your Google account (Firebase Authentication) is needed only to keep a budget with your family and share entries between phones. Shared entries are stored in Google Firestore, and only the members of your family can see them. The family cloud keeps the account identifier, your name and your email address — it is how you are invited and how other members recognise you."
+   },
+   {
+    "kind": "h2",
+    "value": "Backups"
+   },
+   {
+    "kind": "p",
+    "value": "Automatic backups go where you choose: to a folder on your phone or to your own folder on your Google Drive. The app asks for Drive access when you choose it and gets access only to the files it created itself (drive.file): it can’t see your other Drive files. Copies on Drive stay in your account; we don’t have them."
+   },
+   {
+    "kind": "h2",
+    "value": "Notifications and background work"
+   },
+   {
+    "kind": "p",
+    "value": "Reminders and notifications are made on the phone itself; nothing is sent to a server. To make reminders come on time, the app may ask you to lift the battery limit for it — this is a system window of Android."
    },
    {
     "kind": "h2",
@@ -173,7 +213,7 @@
    },
    {
     "kind": "p",
-    "value": "We show no ads, do not sell or share your data with third parties, and collect no analytics about your spending."
+    "value": "The app has no ads and no third-party analytics. We don’t sell or share your data with third parties, and we don’t collect information about your spending."
    },
    {
     "kind": "h2",
@@ -199,7 +239,7 @@
    },
    {
     "kind": "p",
-    "value": "Uninstall the app and the data on the phone is gone. Or tap “Erase all data” in “More → Backup”."
+    "value": "Uninstall the app and the data on the phone is gone. Or tap “More → Data → Erase all data”."
    },
    {
     "kind": "h2",
@@ -212,6 +252,14 @@
      "“More → Family → Delete family” (family owner): shared data is removed from the cloud for every member.",
      "“More → Family → Delete account”: your account, name and email are removed from the cloud at once, and if you created the family, the whole family with its shared data too. Data on the phone stays."
     ]
+   },
+   {
+    "kind": "h2",
+    "value": "Copies on Google Drive"
+   },
+   {
+    "kind": "p",
+    "value": "They are in your account, in the folder the app created: delete it in Google Drive. You can revoke the app’s Drive access in your Google Account settings."
    },
    {
     "kind": "h2",
@@ -244,15 +292,31 @@
    },
    {
     "kind": "p",
-    "value": "Los movimientos, cuentas, categorías y presupuestos se guardan en tu teléfono. La app funciona sin conexión y no pide una cuenta."
+    "value": "Los movimientos, cuentas, categorías y presupuestos se guardan en tu teléfono. Sin iniciar sesión, la app funciona entera en el teléfono, incluso sin conexión: no hace falta una cuenta."
    },
    {
     "kind": "h2",
-    "value": "Nube de la familia (opcional)"
+    "value": "Inicio de sesión y nube de la familia (opcional)"
    },
    {
     "kind": "p",
-    "value": "Si activas «Familia», los movimientos compartidos se guardan en Google Firestore y solo los ven los miembros de tu familia. Entras con tu cuenta de Google; la nube de la familia guarda su identificador, tu nombre y tu correo: con él te invitan y te reconocen los demás miembros."
+    "value": "Iniciar sesión con tu cuenta de Google (Firebase Authentication) solo hace falta para llevar el presupuesto en familia y compartir movimientos entre teléfonos. Los movimientos compartidos se guardan en Google Firestore y solo los ven los miembros de tu familia. La nube de la familia guarda el identificador de la cuenta, tu nombre y tu correo: con él te invitan y te reconocen los demás miembros."
+   },
+   {
+    "kind": "h2",
+    "value": "Copias de seguridad"
+   },
+   {
+    "kind": "p",
+    "value": "Las copias automáticas se guardan donde elijas: en una carpeta del teléfono o en tu propia carpeta de Google Drive. La app pide acceso a Drive cuando lo eliges y solo accede a los archivos que ella misma creó (drive.file): no ve tus otros archivos de Drive. Las copias en Drive están en tu cuenta; nosotros no las tenemos."
+   },
+   {
+    "kind": "h2",
+    "value": "Notificaciones y trabajo en segundo plano"
+   },
+   {
+    "kind": "p",
+    "value": "Los recordatorios y las notificaciones se crean en el propio teléfono; nada se envía a un servidor. Para que los recordatorios lleguen a tiempo, la app puede pedirte que quites el límite de batería: es una ventana del sistema Android."
    },
    {
     "kind": "h2",
@@ -289,7 +353,7 @@
    },
    {
     "kind": "p",
-    "value": "No mostramos anuncios, no vendemos ni compartimos tus datos con terceros y no recopilamos analíticas de tus gastos."
+    "value": "La app no tiene anuncios ni analíticas de terceros. No vendemos ni compartimos tus datos con terceros y no recopilamos información sobre tus gastos."
    },
    {
     "kind": "h2",
@@ -315,7 +379,7 @@
    },
    {
     "kind": "p",
-    "value": "Desinstala la app y los datos del teléfono desaparecen. O toca «Borrar todos los datos» en «Más → Copia de seguridad»."
+    "value": "Desinstala la app y los datos del teléfono desaparecen. O toca «Más → Datos → Borrar todos los datos»."
    },
    {
     "kind": "h2",
@@ -331,11 +395,19 @@
    },
    {
     "kind": "h2",
+    "value": "Copias en Google Drive"
+   },
+   {
+    "kind": "p",
+    "value": "Están en tu cuenta, en la carpeta que creó la app: bórrala en Google Drive. Puedes retirar el acceso de la app a Drive en los ajustes de tu cuenta de Google."
+   },
+   {
+    "kind": "h2",
     "value": "Sin la app"
    },
    {
     "kind": "p",
-    "value": "Escribe a support@monisto.app desde el correo con el que entras en la app, o desde la app: «Más → Opinión». Dinos qué borrar: la cuenta y los datos de la familia, los comentarios o todo. Lo eliminaremos en un plazo de 30 días y te responderemos."
+    "value": "Escribe a support@monisto.app desde el correo con el que entras en la app, o desde la app: «Más → Comentarios». Dinos qué borrar: la cuenta y los datos de la familia, los comentarios o todo. Lo eliminaremos en un plazo de 30 días y te responderemos."
    },
    {
     "kind": "h2",

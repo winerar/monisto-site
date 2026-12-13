@@ -11,7 +11,8 @@ export const es: Texts = {
     lead: 'Anota tus gastos en segundos, en cualquier moneda y sin internet. Toda la familia ve un mismo presupuesto, cada uno en su teléfono.',
     download: 'Descargar para Android',
     mb: 'MB',
-    meta: 'Versión {version} · Android 8+ · se actualiza automáticamente',
+    version: 'Versión {version}',
+    meta: 'Android 8+ · se actualiza automáticamente',
     sha: 'Suma de comprobación SHA-256',
     alt: 'La pantalla Resumen de la app',
     copy: 'Copiar',
@@ -56,12 +57,14 @@ export const es: Texts = {
     updateTitle: 'Cómo actualizar',
     updateText: 'Cuando salga una versión nueva, la app te avisa. Solo toca «Actualizar».',
     news: 'Novedades de {version}',
+    moveTitle: '¿Vienes de Co-Shell?',
+    moveText: 'Instala Monisto a su lado. En Co-Shell, abre «Mudanza» → «Pasar los datos» e inicia sesión con la misma cuenta de Google. Co-Shell recibe correcciones una semana más tras la salida de Monisto.',
   },
   faq: {
     h2: 'Preguntas frecuentes',
     items: [
       { q: '¿Por qué no está en Google Play?', a: 'Pronto estará. Por ahora, descárgala aquí, y las actualizaciones te llegan igual.' },
-      { q: '¿Es seguro?', a: 'Sí. La app no tiene publicidad y no recopilamos tus gastos. Android muestra ese aviso con todo lo que no viene de Google Play. Si quieres verificar el archivo, la suma de comprobación está debajo del botón «Descargar».' },
+      { q: '¿Es seguro?', a: 'Sí. La app no tiene publicidad y no recopilamos tus gastos. Android muestra ese aviso con cualquier app descargada de una web. Si quieres verificar el archivo, la suma de comprobación está debajo del botón «Descargar».' },
       { q: '¿Dónde están mis datos?', a: 'En tu teléfono. Si activas «Familia», los movimientos compartidos solo los ven sus miembros. Sin publicidad ni rastreo.' },
       { q: '¿Necesito internet?', a: 'No. Todo se guarda y se calcula sin conexión. Internet solo sirve para compartir movimientos con la familia y actualizar cotizaciones.' },
       { q: '¿Cuánto cuesta?', a: 'Por ahora es gratis.' },
@@ -76,6 +79,6 @@ export const es: Texts = {
       { when: 'Pronto', title: 'Google Play', text: 'Se podrá instalar desde Google Play, como cualquier otra app.', done: false },
     ],
   },
-  footer: { note: 'Solo para Android. Tus datos se quedan en tu teléfono.', privacy: 'Privacidad', delete: 'Eliminar datos', contact: '¿Una pregunta o una idea? «Más → Opinión» en la app.' },
+  footer: { note: 'Solo para Android. Tus datos se quedan en tu teléfono.', privacy: 'Privacidad', delete: 'Eliminar datos', contact: '¿Una pregunta o una idea? «Más → Comentarios» en la app.' },
   notFound: { title: 'Página no encontrada — Monisto', h1: 'Esta página no existe', text: 'Puede que el enlace sea antiguo o que haya un error en la dirección. Todo lo que necesitas está en la página principal.', home: 'Ir al inicio' },
 }

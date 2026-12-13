@@ -16,7 +16,7 @@ export function DocumentTemplate({ lang, langBase, links, title, children }: {
       <nav className="mt-8 flex gap-4 text-sm text-muted">
         {links.map(([href, label]) => <a key={href} href={href} className="link">{label}</a>)}
       </nav>
-      <h1 className="mt-6 text-4xl font-semibold tracking-tight">{title}</h1>
+      <h1 className="mt-6 text-3xl font-semibold sm:text-4xl tracking-tight">{title}</h1>
       <div className="mt-6 space-y-4 leading-relaxed">{children}</div>
     </div>
   )
