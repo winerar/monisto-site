@@ -22,7 +22,10 @@ for (const { path } of ssr.ROUTES) {
   await mkdir(dist(path), { recursive: true })
   await writeFile(join(dist(path), 'index.html'), page)
 }
-await writeFile(dist('404.html'), withoutApp(template).replace('<!--head-->', '<title>Monisto</title><meta name="robots" content="noindex, nofollow"><script>location.replace("/")</script>').replace('<!--app-->', ''))
+{
+  const { html, head, lang } = ssr.renderNotFound()
+  await writeFile(dist('404.html'), withoutApp(template).replace('<html lang="ru">', `<html lang="${lang}">`).replace('<!--head-->', head).replace('<!--app-->', html))
+}
 
 await writeFile(dist('robots.txt'), ssr.robotsTxt())
 await writeFile(dist('sitemap.xml'), ssr.sitemapXml())

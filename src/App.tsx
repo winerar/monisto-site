@@ -1,4 +1,5 @@
 import { Chooser } from './pages/Chooser'
+import { NotFound } from './pages/NotFound'
 import { HomePage } from './pages/home/HomePage'
 import { LegalPage } from './pages/legal/LegalPage'
 import type { Route } from './routes'
@@ -9,6 +10,7 @@ export function App({ route }: { route: Route }) {
     case 'privacy':
     case 'delete': return <LegalPage kind={route.kind} lang={route.lang} />
     case 'redirect': return <p className="p-10 text-center text-lg"><a href={route.to} className="link">Monisto</a></p>
+    case 'notFound': return <NotFound />
     default: return <Chooser />
   }
 }

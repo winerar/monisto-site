@@ -39,6 +39,9 @@ body { @apply bg-page text-fg antialiased; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
+/* 404.html holds the message in each home language; only the one of <html lang> shows (src/pages/NotFound.tsx). */
+html:not([lang="ru"]) [data-only="ru"], html:not([lang="en"]) [data-only="en"] { display: none; }
+
 /*
  * Motion — only the app's springs (src/springs.css from Motion.kt; co-shell docs/agents/motion.md §«Темп»):
  * press → spatial-fast to the Tactile depth (Primary 0.90, Control 0.93, Surface 0.97), release → bouncy;

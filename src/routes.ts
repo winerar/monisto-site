@@ -6,6 +6,7 @@ export type Route =
   | { kind: 'home'; lang: Lang }
   | { kind: 'privacy' | 'delete'; lang: Lang }
   | { kind: 'redirect'; to: string }
+  | { kind: 'notFound' }
 
 /** Every page of the site and its path; the prerender writes `dist/<path>index.html`. Paths match the old landing. */
 export const ROUTES: { path: string; route: Route }[] = [

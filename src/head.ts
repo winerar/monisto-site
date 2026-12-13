@@ -1,10 +1,11 @@
 import { LEGAL, TEXTS } from './i18n'
 import type { Lang } from './i18n/types'
 import { CHOOSER_SCRIPT } from './pages/Chooser'
+import { NOT_FOUND_SCRIPT } from './pages/NotFound'
 import type { Route } from './routes'
 import { homeJsonLd, serializeJsonLd } from './seo/jsonLd'
 import { alternatesOf, canonicalOf, robotsOf } from './seo/pages'
-import { abs, SITE_NAME, THEME_COLOR } from './site'
+import { abs, HOME_LANGS, SITE_NAME, THEME_COLOR } from './site'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const meta = (attr: 'name' | 'property', key: string, value: string) => `<meta ${attr}="${key}" content="${esc(value)}">`
@@ -25,6 +26,11 @@ export function headFor(route: Route): { lang: string; head: string } {
     const head = [`<title>${SITE_NAME}</title>`, meta('name', 'robots', robotsOf(route)), links[0],
       `<meta http-equiv="refresh" content="0; url=${to}">`, `<script>location.replace(${JSON.stringify(to)}+location.hash)</script>`]
     return { lang: to.slice(1, 3), head: head.join('') }
+  }
+  if (route.kind === 'notFound') {
+    const head = [`<title>${esc(TEXTS[HOME_LANGS[0]].notFound.title)}</title>`, meta('name', 'robots', 'noindex, nofollow'),
+      meta('name', 'theme-color', THEME_COLOR), `<script>${NOT_FOUND_SCRIPT}</script>`]
+    return { lang: HOME_LANGS[0], head: head.join('') }
   }
   if (route.kind === 'chooser') {
     const head = [`<title>${SITE_NAME}</title>`, meta('name', 'robots', robotsOf(route)), ...links, `<script>${CHOOSER_SCRIPT}</script>`]

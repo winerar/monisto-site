@@ -13,3 +13,9 @@ export function render(path: string) {
   const route = routeFor(path)
   return { html: renderToString(<App route={route} />), ...headFor(route), scripts: route.kind === 'home' }
 }
+
+/** dist/404.html: the page for an address that does not exist; no app script. */
+export function renderNotFound() {
+  const route = { kind: 'notFound' } as const
+  return { html: renderToString(<App route={route} />), ...headFor(route) }
+}

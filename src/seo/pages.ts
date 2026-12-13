@@ -7,7 +7,7 @@ export const pathOf = (kind: 'home' | 'privacy' | 'delete', lang: Lang) => (kind
 
 /** The same page in every language, plus `x-default` — the chooser `/` sends a visitor to their language. */
 export function alternatesOf(route: Route): { hreflang: string; path: string }[] {
-  if (route.kind === 'redirect') return []
+  if (route.kind === 'redirect' || route.kind === 'notFound') return []
   const kind = route.kind === 'chooser' ? 'home' : route.kind
   const langs = kind === 'home' ? LANGS.filter(({ code }) => HOME_LANGS.includes(code)) : LANGS
   const xDefault = kind === 'home' ? '/' : pathOf(kind, 'en')
@@ -16,12 +16,12 @@ export function alternatesOf(route: Route): { hreflang: string; path: string }[]
 
 /** Path of the page itself (its canonical address). */
 export const canonicalOf = (route: Route) =>
-  route.kind === 'chooser' ? '/' : route.kind === 'redirect' ? route.to : pathOf(route.kind, route.lang)
+  route.kind === 'chooser' || route.kind === 'notFound' ? '/' : route.kind === 'redirect' ? route.to : pathOf(route.kind, route.lang)
 
 /** Robots tag: all closed until INDEXED; then the home pages and the chooser are in search, legal pages are not. */
 export function robotsOf(route: Route, indexed = INDEXED): string {
   if (!indexed) return 'noindex, nofollow'
-  return route.kind === 'privacy' || route.kind === 'delete' || route.kind === 'redirect' ? 'noindex, follow' : 'index, follow, max-image-preview:large'
+  return route.kind === 'privacy' || route.kind === 'delete' || route.kind === 'redirect' || route.kind === 'notFound' ? 'noindex, follow' : 'index, follow, max-image-preview:large'
 }
 
 /** Is the page meant for search results (in the sitemap) once the site is open? */
