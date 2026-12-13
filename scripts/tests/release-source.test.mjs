@@ -1,4 +1,4 @@
-// The download button follows Monisto's releases once they exist, and Co-Shell's until then.
+// Version, size and checksum come from Monisto's releases only.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { latestRelease, manifestUrl, REPOS } from '../release-source.mjs'
@@ -10,24 +10,21 @@ const fake = (answers) => async (url) => {
   return { ok: true, status: 200, json: async () => a }
 }
 
-test('Monisto first', () => {
-  assert.equal(REPOS[0], 'winerar/monisto-releases')
-})
-
-test('Co-Shell while Monisto has no release', async () => {
-  const { repo, release } = await latestRelease(REPOS, fake({ [manifestUrl('winerar/co-shell-releases')]: manifest }))
-  assert.equal(repo, 'winerar/co-shell-releases')
-  assert.deepEqual(release, manifest)
+test('Monisto only: no fallback, the button opens monisto.apk (2026-12-13)', () => {
+  assert.deepEqual(REPOS, ['winerar/monisto-releases'])
 })
 
 test('Monisto as soon as it has a release', async () => {
-  const both = { [manifestUrl('winerar/monisto-releases')]: { ...manifest, versionName: '2.0' }, [manifestUrl('winerar/co-shell-releases')]: manifest }
-  const { repo, release } = await latestRelease(REPOS, fake(both))
+  const { repo, release } = await latestRelease(REPOS, fake({ [manifestUrl('winerar/monisto-releases')]: manifest }))
   assert.equal(repo, 'winerar/monisto-releases')
-  assert.equal(release.versionName, '2.0')
+  assert.deepEqual(release, manifest)
+})
+
+test('no release yet — an error, and fetch-release keeps the committed file', async () => {
+  await assert.rejects(latestRelease(REPOS, fake({})), /HTTP 404/)
 })
 
 test('an incomplete version.json is skipped; nothing usable — an error', async () => {
   const broken = { [manifestUrl('winerar/monisto-releases')]: { versionName: '2.0' } }
-  await assert.rejects(latestRelease(REPOS, fake(broken)), /no "apk".*HTTP 404/)
+  await assert.rejects(latestRelease(REPOS, fake(broken)), /no "apk"/)
 })

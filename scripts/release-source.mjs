@@ -1,6 +1,7 @@
-// Where the site takes the app's latest version.json from (#1178). Monisto first; until its first release exists
-// (404 there) — the Co-Shell releases, so the button never breaks. Switches by itself on Monisto's first release.
-export const REPOS = ['winerar/monisto-releases', 'winerar/co-shell-releases']
+// Where the site takes the app's latest version.json from: Monisto's releases only (2026-12-13: the button opens monisto.apk,
+// so version, size and checksum must be Monisto's too; no fallback to the old app). No release yet — the committed empty
+// release.json stays, and the page shows the button without them (RELEASED in src/release/release.ts).
+export const REPOS = ['winerar/monisto-releases']
 
 export const manifestUrl = (repo) => `https://github.com/${repo}/releases/latest/download/version.json`
 

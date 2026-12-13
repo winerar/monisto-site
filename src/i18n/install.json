@@ -3,7 +3,7 @@
   "install": [
    {
     "title": "Нажмите «Скачать».",
-    "hint": "Браузер может спросить, точно ли скачивать файл. Так он спрашивает про все приложения не из Google Play.",
+    "hint": "Браузер может спросить, точно ли скачивать файл. Так он спрашивает про любое скачанное приложение.",
     "dialog": {
      "title": "Скачать файл?",
      "text": "Файлы этого типа могут навредить устройству.",
@@ -12,18 +12,18 @@
     }
    },
    {
-    "title": "Откройте файл и разрешите установку.",
+    "title": "Откройте файл и разрешите установку из этого источника.",
     "hint": "Он в уведомлении о загрузке или в «Загрузках». Разрешить нужно один раз.",
     "dialog": {
      "title": "Неизвестные приложения",
      "text": "Установка из этого источника запрещена.",
      "cancel": "Отмена",
-     "action": "Настройки → Разрешить"
+     "action": "Настройки → Разрешить из этого источника"
     }
    },
    {
     "title": "Если телефон скажет, что приложение не проверено, нажмите «Всё равно установить».",
-    "hint": "Это обычное предупреждение, оно бывает у всех приложений не из Google Play.",
+    "hint": "Это обычное предупреждение для приложений, скачанных с сайта.",
     "dialog": {
      "title": "Play Protect",
      "text": "Это приложение не проверялось.",
@@ -41,7 +41,7 @@
   "install": [
    {
     "title": "Tap “Download”.",
-    "hint": "Your browser may ask if you really want the file. It asks that about every app not from Google Play.",
+    "hint": "Your browser may ask if you really want the file. It asks that about any downloaded app.",
     "dialog": {
      "title": "Download file?",
      "text": "This type of file can harm your device.",
@@ -50,18 +50,18 @@
     }
    },
    {
-    "title": "Open the file and allow installing.",
+    "title": "Open the file and allow installing from this source.",
     "hint": "It’s in the download notification or in “Downloads”. You allow it once.",
     "dialog": {
      "title": "Unknown apps",
      "text": "Installing from this source isn’t allowed.",
      "cancel": "Cancel",
-     "action": "Settings → Allow"
+     "action": "Settings → Allow from this source"
     }
    },
    {
     "title": "If the phone says the app hasn’t been checked, tap “Install anyway”.",
-    "hint": "It’s a normal warning for every app not from Google Play.",
+    "hint": "It’s a normal warning for apps downloaded from a website.",
     "dialog": {
      "title": "Play Protect",
      "text": "This app hasn’t been checked.",
@@ -79,7 +79,7 @@
   "install": [
    {
     "title": "Toca «Descargar».",
-    "hint": "El navegador puede preguntar si de verdad quieres el archivo. Lo pregunta con todas las apps que no son de Google Play.",
+    "hint": "El navegador puede preguntar si de verdad quieres el archivo. Lo pregunta con cualquier app descargada.",
     "dialog": {
      "title": "¿Descargar archivo?",
      "text": "Este tipo de archivo puede dañar tu dispositivo.",
@@ -88,18 +88,18 @@
     }
    },
    {
-    "title": "Abre el archivo y permite la instalación.",
+    "title": "Abre el archivo y permite instalar desde esta fuente.",
     "hint": "Está en la notificación de descarga o en «Descargas». Se permite una sola vez.",
     "dialog": {
      "title": "Apps desconocidas",
      "text": "No se permite instalar desde esta fuente.",
      "cancel": "Cancelar",
-     "action": "Ajustes → Permitir"
+     "action": "Ajustes → Permitir desde esta fuente"
     }
    },
    {
     "title": "Si el teléfono dice que la app no se ha revisado, toca «Instalar de todos modos».",
-    "hint": "Es un aviso normal con todas las apps que no son de Google Play.",
+    "hint": "Es un aviso normal con las apps descargadas de una web.",
     "dialog": {
      "title": "Play Protect",
      "text": "Esta app no se ha revisado.",

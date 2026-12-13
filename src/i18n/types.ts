@@ -18,7 +18,7 @@ export type Texts = {
   /** Keyboard users: the first Tab shows this link to jump past the header. */
   skip: string
   nav: { features: string; screens: string; install: string; faq: string; story: string }
-  hero: { kicker: string; h1: string; lead: string; download: string; mb: string; meta: string; sha: string; alt: string; copy: string; copied: string }
+  hero: { kicker: string; h1: string; lead: string; download: string; mb: string; version: string; meta: string; sha: string; alt: string; copy: string; copied: string }
   qr: { title: string; text: string }
   features: { h2: string; lead: string; items: Feature[] }
   gallery: { h2: string; light: string; dark: string; prev: string; next: string; dot: string; open: string; close: string; items: Shot[] }

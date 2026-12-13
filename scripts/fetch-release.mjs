@@ -1,5 +1,5 @@
 // Downloads version.json of the latest app release into src/release/release.json (read at build time).
-// Source: RELEASES_REPO (owner/name) if set, else Monisto's releases with Co-Shell's as the fallback (release-source.mjs).
+// Source: RELEASES_REPO (owner/name) if set, else Monisto's releases (release-source.mjs).
 // On a network error the committed file stays: the site still builds, with the previous version.
 import { writeFile } from 'node:fs/promises'
 import { latestRelease, REPOS } from './release-source.mjs'

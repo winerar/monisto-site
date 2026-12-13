@@ -4,6 +4,7 @@ import { LEGAL, TEXTS } from '../i18n'
 import { llmsTxt, robotsTxt, sitemapXml, webManifest } from './files'
 import { homeJsonLd, serializeJsonLd } from './jsonLd'
 import { robotsOf } from './pages'
+import { RELEASED } from '../release/release'
 import { qrSvg } from './qr'
 
 const jsonLdOf = (head: string) => JSON.parse(head.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1])
@@ -117,7 +118,7 @@ describe('convenience', () => {
     const { html } = render('/ru/')
     expect(html.match(/href="#install"/g)?.length).toBe(2)
     expect(html).toContain('sticky-dl')
-    expect(html).toContain('Скопировать')
+    expect(html.includes('Скопировать')).toBe(RELEASED) // the checksum only once Monisto has a release
     expect(html).toContain('aria-label="Открыть «Обзор» крупно"')
     expect(html).toContain('class="lightbox')
   })

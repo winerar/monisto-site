@@ -68,3 +68,26 @@ test('404.html: the message in Russian and English, Russian without scripts, no 
   assert.doesNotMatch(html, /<script type="module"/)
   assert.doesNotMatch(html, /location\.replace/)
 })
+
+const htmlFiles = () => readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => join('dist', f))
+
+test('«Скачать» on every home page opens the fixed Monisto APK address (owner, 2026-12-13)', () => {
+  const apk = 'https://github.com/winerar/monisto-releases/releases/latest/download/monisto.apk'
+  for (const lang of HOMES) {
+    const hrefs = [...readFileSync(`dist/${lang}/index.html`, 'utf8').matchAll(/href="([^"]+\.apk)"/g)].map((m) => m[1])
+    assert.ok(hrefs.length > 0, lang)
+    assert.deepEqual([...new Set(hrefs)], [apk], lang)
+  }
+})
+
+test('every link and file inside the site leads to a built page or file', () => {
+  const broken = []
+  for (const file of htmlFiles()) {
+    for (const [, url] of readFileSync(file, 'utf8').matchAll(/(?:href|src|content)="(\/[^"#?]*)/g)) {
+      if (url.startsWith('//')) continue
+      const path = join('dist', url)
+      if (!(existsSync(path) && (statSync(path).isFile() || existsSync(join(path, 'index.html'))))) broken.push(`${file}: ${url}`)
+    }
+  }
+  assert.deepEqual(broken, [])
+})
