@@ -77,4 +77,5 @@ export const en: Texts = {
     ],
   },
   footer: { note: 'Android only. Your data stays on your phone.', privacy: 'Privacy', delete: 'Delete data', contact: 'A question or an idea? “More → Feedback” in the app.' },
+  notFound: { title: 'Page not found — Monisto', h1: 'There’s no such page', text: 'The link may be old, or there’s a typo in the address. Everything you need is on the home page.', home: 'Go to home page' },
 }

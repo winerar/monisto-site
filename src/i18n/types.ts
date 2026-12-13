@@ -26,4 +26,6 @@ export type Texts = {
   faq: { h2: string; items: Qa[] }
   story: { h2: string; lead: string; items: Milestone[] }
   footer: { note: string; privacy: string; delete: string; contact: string }
+  /** The page for an address that does not exist (dist/404.html). */
+  notFound: { title: string; h1: string; text: string; home: string }
 }
