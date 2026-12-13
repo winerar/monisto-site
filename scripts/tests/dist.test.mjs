@@ -58,3 +58,13 @@ test('the social preview is a 1200×630 PNG', () => {
   assert.equal(png.toString('ascii', 1, 4), 'PNG')
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630])
 })
+
+test('404.html: the message in Russian and English, Russian without scripts, no app script, no redirect home', () => {
+  const html = readFileSync('dist/404.html', 'utf8')
+  assert.match(html, /<html lang="ru">/)
+  assert.match(html, /noindex/)
+  for (const lang of HOMES) assert.match(html, new RegExp(`data-only="${lang}"[\\s\\S]*?href="/${lang}/"`), lang)
+  assert.doesNotMatch(html, /data-only="es"/)
+  assert.doesNotMatch(html, /<script type="module"/)
+  assert.doesNotMatch(html, /location\.replace/)
+})
