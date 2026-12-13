@@ -22,8 +22,8 @@
   - `src/ui/molecules` — DownloadButton, Brand, Disclosure, TitleText, PhoneFrame/Screen, Phone, CopyButton, LangSwitch, QrHint;
   - `src/ui/organisms` — Header, Footer, Section, DownloadBlock, StickyDownload, Carousel, Lightbox;
   - `src/templates` — LandingTemplate (главная), DocumentTemplate (политика, удаление);
-  - `src/pages` — разделы главной (`home/`), `legal/`, `Chooser`. Иконки приложения — `src/icons/Icon.tsx`.
-- Страницы — `src/routes.ts`: `/` (выбор языка), `/<lang>/`, `/privacy/<lang>/`, `/delete/<lang>/` — те же пути, что у старого лендинга.
+  - `src/pages` — разделы главной (`home/`), `legal/`, `Chooser`, `NotFound`. Иконки приложения — `src/icons/Icon.tsx`.
+- Страницы — `src/routes.ts`: `/` (выбор языка), `/<lang>/`, `/privacy/<lang>/`, `/delete/<lang>/` — те же пути, что у старого лендинга. `404.html` — «Такой страницы нет» на ru и en: язык из адреса, потом браузера.
   Главная — на русском и английском, с переключателем языка в шапке (`HOME_LANGS` в `src/site.ts`, владелец 2026-12-11);
   `/es/` ведёт на `/ru/`, испанские тексты остаются в `src/i18n/`. Политика и удаление — на всех трёх языках: на них ссылается приложение.
 - Экраны, иконки, шрифты — из приложения: в `co-shell` `scripts/site_screens.sh ../monisto-site` (экраны 480×1041
