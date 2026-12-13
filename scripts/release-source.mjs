@@ -1,5 +1,5 @@
 // Where the site takes the app's latest version.json from: Monisto's releases only (2026-12-13: the button opens monisto.apk,
-// so version, size and checksum must be Monisto's too; no Co-Shell fallback). No release yet — the committed empty
+// so version, size and checksum must be Monisto's too; no fallback to the old app). No release yet — the committed empty
 // release.json stays, and the page shows the button without them (RELEASED in src/release/release.ts).
 export const REPOS = ['winerar/monisto-releases']
 

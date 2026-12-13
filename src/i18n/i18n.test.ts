@@ -37,10 +37,9 @@ describe('texts', () => {
     }
   })
 
-  it('the site is about Monisto only: no iPhone; the old name only in «Moving from Co-Shell?» (owner 2026-12-07, 2026-12-13)', () => {
-    const withoutMove = Object.values(TEXTS).map((t) => ({ ...t, install: { ...t.install, moveTitle: '', moveText: '' } }))
-    expect(JSON.stringify([withoutMove, LEGAL, INSTALL])).not.toMatch(/Co-Shell|iPhone/)
-    for (const { code } of LANGS) expect(TEXTS[code].install.moveTitle, code).toMatch(/Co-Shell/)
+  it('the site is about Monisto only: no old name, no iPhone (owner 2026-12-07, again 2026-12-13: as if Co-Shell never was)', () => {
+    const all = JSON.stringify([TEXTS, LEGAL, INSTALL])
+    expect(all).not.toMatch(/Co-Shell|iPhone/)
   })
 
   it('the install steps and the safety answer do not mention Google Play: the APK comes from the site (owner, 2026-12-13)', () => {

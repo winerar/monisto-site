@@ -57,8 +57,6 @@ export const en: Texts = {
     updateTitle: 'How to update',
     updateText: 'When a new version is out, the app lets you know. Just tap “Update”.',
     news: 'What’s new in {version}',
-    moveTitle: 'Moving from Co-Shell?',
-    moveText: 'Install Monisto next to it. In Co-Shell, open “Moving” → “Move data” and sign in with the same Google account. Co-Shell gets fixes for one more week after Monisto is out.',
   },
   faq: {
     h2: 'Questions and answers',

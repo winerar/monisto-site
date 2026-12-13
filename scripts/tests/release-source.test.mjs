@@ -10,7 +10,7 @@ const fake = (answers) => async (url) => {
   return { ok: true, status: 200, json: async () => a }
 }
 
-test('Monisto only: no Co-Shell fallback, the button opens monisto.apk (2026-12-13)', () => {
+test('Monisto only: no fallback, the button opens monisto.apk (2026-12-13)', () => {
   assert.deepEqual(REPOS, ['winerar/monisto-releases'])
 })
 

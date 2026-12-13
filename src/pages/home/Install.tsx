@@ -37,7 +37,6 @@ export function Install({ t, lang }: { t: Texts; lang: Lang }) {
       </ol>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         <Note icon={<Icon name="refresh" />} title={t.install.updateTitle} text={t.install.updateText} />
-        <Note icon={<Icon name="sync" />} title={t.install.moveTitle} text={t.install.moveText} />
       </div>
       <div className="mt-10"><DownloadBlock t={t} /></div>
       {lang === 'ru' && notes.length > 0 && (
@@ -53,15 +52,11 @@ export function Install({ t, lang }: { t: Texts; lang: Lang }) {
   )
 }
 
-/** «Co-Shell» never breaks at its hyphen. */
-const keepName = (text: string) =>
-  text.split('Co-Shell').flatMap((part, i) => (i ? [<span key={i} className="whitespace-nowrap">Co-Shell</span>, part] : [part]))
-
 function Note({ icon, title, text }: { icon: React.ReactNode; title: string; text: string }) {
   return (
     <div className="flex gap-3">
       <span className="mt-0.5 text-lime" aria-hidden="true">{icon}</span>
-      <TitleText title={keepName(title)} text={keepName(text)} />
+      <TitleText title={title} text={text} />
     </div>
   )
 }
