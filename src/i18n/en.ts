@@ -78,5 +78,6 @@ export const en: Texts = {
     ],
   },
   footer: { note: 'Android only. Your data stays on your phone.', privacy: 'Privacy', delete: 'Delete data', contact: 'A question or an idea? “More → Feedback” in the app.' },
+  join: { title: 'Family invite — Monisto', h1: 'You’re invited to a family', text: 'Install Monisto and sign in with Google using the same email the invite was sent to. The family will open by itself.', install: 'How to install' },
   notFound: { title: 'Page not found — Monisto', h1: 'There’s no such page', text: 'The link may be old, or there’s a typo in the address. Everything you need is on the home page.', home: 'Go to home page' },
 }

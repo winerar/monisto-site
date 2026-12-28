@@ -28,4 +28,6 @@ export type Texts = {
   footer: { note: string; privacy: string; delete: string; contact: string }
   /** The page for an address that does not exist (dist/404.html). */
   notFound: { title: string; h1: string; text: string; home: string }
+  /** monisto.app/join — the family invite link opened without the app (#1178). */
+  join: { title: string; h1: string; text: string; install: string }
 }

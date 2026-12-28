@@ -1,6 +1,7 @@
 import { LEGAL, TEXTS } from './i18n'
 import type { Lang } from './i18n/types'
 import { CHOOSER_SCRIPT } from './pages/Chooser'
+import { JOIN_SCRIPT } from './pages/Join'
 import { NOT_FOUND_SCRIPT } from './pages/NotFound'
 import type { Route } from './routes'
 import { homeJsonLd, serializeJsonLd } from './seo/jsonLd'
@@ -30,6 +31,11 @@ export function headFor(route: Route): { lang: string; head: string } {
   if (route.kind === 'notFound') {
     const head = [`<title>${esc(TEXTS[HOME_LANGS[0]].notFound.title)}</title>`, meta('name', 'robots', 'noindex, nofollow'),
       meta('name', 'theme-color', THEME_COLOR), `<script>${NOT_FOUND_SCRIPT}</script>`]
+    return { lang: HOME_LANGS[0], head: head.join('') }
+  }
+  if (route.kind === 'join') {
+    const head = [`<title>${esc(TEXTS[HOME_LANGS[0]].join.title)}</title>`, meta('name', 'robots', 'noindex, nofollow'),
+      meta('name', 'theme-color', THEME_COLOR), `<link rel="canonical" href="${abs('/join/')}">`, `<script>${JOIN_SCRIPT}</script>`]
     return { lang: HOME_LANGS[0], head: head.join('') }
   }
   if (route.kind === 'chooser') {

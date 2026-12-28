@@ -7,11 +7,14 @@ export type Route =
   | { kind: 'privacy' | 'delete'; lang: Lang }
   | { kind: 'redirect'; to: string }
   | { kind: 'notFound' }
+  | { kind: 'join' }
 
 /** Every page of the site and its path; the prerender writes `dist/<path>index.html`. Paths match the old landing. */
 export const ROUTES: { path: string; route: Route }[] = [
   { path: '/', route: { kind: 'chooser' } },
   // Short address for links and QR codes (the app, Telegram, Co-Shell's «Переезд»): straight to the install steps (#1178).
+  // The family invite link from the app (co-shell InviteLink): without the app it opens here (#1178, poll «А»).
+  { path: '/join/', route: { kind: 'join' } },
   { path: '/download/', route: { kind: 'redirect', to: `/${HOME_LANGS[0]}/#install` } },
   ...LANGS.flatMap(({ code }) => [
     {

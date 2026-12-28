@@ -12,7 +12,7 @@ const jsonLdOf = (head: string) => JSON.parse(head.match(/<script type="applicat
 describe('seo', () => {
   it('every page has its canonical address and its language versions with x-default', () => {
     for (const { path, route } of ROUTES) {
-      if (route.kind === 'redirect') continue
+      if (route.kind === 'redirect' || route.kind === 'join') continue  // join: one address, the language is picked on the page
       const { head } = render(path)
       expect(head).toContain(`<link rel="canonical" href="https://monisto.app${path}">`)
       const langs = route.kind === 'privacy' || route.kind === 'delete' ? ['ru', 'en', 'es'] : ['ru', 'en']
