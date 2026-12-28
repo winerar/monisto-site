@@ -16,13 +16,22 @@ describe('pages', () => {
       const { html, head, lang } = render(path)
       expect(html.length).toBeGreaterThan(50)
       expect(head).toContain('<meta name="robots" content="noindex, nofollow">')
-      if (!['/', '/es/', '/download/'].includes(path)) expect(path).toContain(`/${lang}/`)
+      if (!['/', '/es/', '/download/', '/join/'].includes(path)) expect(path).toContain(`/${lang}/`)
     }
   })
 
   it('/download/ leads to the install steps of the home page', () => {
     expect(ROUTES.find((r) => r.path === '/download/')?.route).toEqual({ kind: 'redirect', to: '/ru/#install' })
     expect(render('/download/').head).toContain('http-equiv="refresh" content="0; url=/ru/#install"')
+  })
+
+  it('/join/ — the invite link without the app: same email, a way to the install steps, in each home language (#1178)', () => {
+    const { html, head } = render('/join/')
+    expect(html).toContain('+1')
+    expect(html).toContain('той же почтой')
+    expect(html).toContain('href="/ru/#install"')
+    expect(html).toContain('href="/en/#install"')
+    expect(head).toContain('Приглашение в семью')
   })
 
   it('the home page links the APK and the policy', () => {

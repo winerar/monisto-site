@@ -78,5 +78,6 @@ export const es: Texts = {
     ],
   },
   footer: { note: 'Solo para Android. Tus datos se quedan en tu teléfono.', privacy: 'Privacidad', delete: 'Eliminar datos', contact: '¿Una pregunta o una idea? «Más → Comentarios» en la app.' },
+  join: { title: 'Invitación a la familia — Monisto', h1: 'Te invitaron a una familia', text: 'Instala Monisto e inicia sesión con Google con el mismo correo al que llegó la invitación. La familia se abrirá sola.', install: 'Cómo instalar' },
   notFound: { title: 'Página no encontrada — Monisto', h1: 'Esta página no existe', text: 'Puede que el enlace sea antiguo o que haya un error en la dirección. Todo lo que necesitas está en la página principal.', home: 'Ir al inicio' },
 }
