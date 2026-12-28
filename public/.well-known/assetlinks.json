@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.monisto",
+      "sha256_cert_fingerprints": ["33:2F:BA:03:F1:F7:00:92:37:96:98:44:31:D2:D9:E7:53:6D:48:97:D8:72:B6:85:0C:0C:AE:F0:49:9E:7B:89"]
+    }
+  }
+]

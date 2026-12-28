@@ -21,6 +21,14 @@ test('dist has every page, CNAME and .nojekyll', () => {
   assert.equal(readFileSync('dist/CNAME', 'utf8').trim(), 'monisto.app')
 })
 
+test('App Links: assetlinks.json for app.monisto, so monisto.app/join opens the app (co-shell docs/setup/invite-link.md)', () => {
+  const links = JSON.parse(readFileSync('dist/.well-known/assetlinks.json', 'utf8'))
+  const app = links.find((l) => l.target?.package_name === 'app.monisto')
+  assert.ok(app, 'app.monisto')
+  assert.deepEqual(app.relation, ['delegate_permission/common.handle_all_urls'])
+  for (const f of app.target.sha256_cert_fingerprints) assert.match(f, /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/)
+})
+
 test('SEO files, icons and fonts are built', () => {
   for (const p of ['robots.txt', 'sitemap.xml', 'site.webmanifest', 'llms.txt', 'favicon.ico', 'icons/icon-192.png', 'icons/icon-512.png',
     'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'fonts/onest.woff2', 'fonts/jetbrains_mono.woff2', 'qr/ru.svg', 'qr/en.svg'])
