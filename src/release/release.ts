@@ -15,8 +15,11 @@ export const APK_URL = 'https://github.com/winerar/monisto-releases/releases/lat
 
 export const sizeMb = (bytes: number) => (bytes / 1_000_000).toFixed(1)
 
-/** Full-width ASCII («＋», «！») as plain ASCII: the site fonts have no full-width letters. */
-const plain = (s: string) => s.replace(/[\uff01-\uff5e]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+/**
+ * Full-width ASCII («＋», «！») as plain ASCII, the app's menu sign «⋮» as «…»: the site fonts have neither
+ * (the deploy of 2026-12-28 stopped on «в «⋮»» in the notes, test «the web fonts have every letter»).
+ */
+const plain = (s: string) => s.replace(/[\uff01-\uff5e]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/\u22ee/g, '…')
 
 /** Release notes as list items: one per "•" line (the notes are in Russian only). */
 export const noteItems = (notes: string) =>
